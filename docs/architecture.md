@@ -22,11 +22,11 @@ TTL Radar is a command-line tool with two packages. `packages/core` holds all lo
 | `ledger-keys.ts` | `contractDataKey`, `instanceKey`, `codeKeyFromInstance`, `parseKeyFile`, `keyToBase64`, `keyFromBase64`, `dedupeKeys`, `keyBelongsToContract` | Key file format is in the README |
 | `entry-state.ts` | `readEntryStates(rpc, keys)`, `readInstance(rpc, contractId)` | Pages the keys, rejects keys the RPC did not get asked for |
 | `explorer-source.ts` | `fetchExplorerKeys(contractId, network, options?)` | Untrusted input: decodes every row, keeps persistent keys of this contract only, caps the row count |
-| `restore-tx.ts` | `buildRestoreTx`, `simulateRestore` | One `RestoreFootprintOp` per transaction |
+| `restore-tx.ts` | `buildRestoreTx`, `simulateRestore` | One `RestoreFootprintOp` per transaction. The RPC footprint must be a subset of the requested keys |
 | `planner.ts` | `createPlan(input)` | Steps 1 to 5. Never signs or sends |
 | `plan-schema.ts` | `validatePlan(json)` | A plan file is untrusted input |
 | `restorer.ts` | `runRestore(input)` | Step 6. Fee ceiling, resume by state, unsigned export |
-| `signer.ts` | `loadSigner(input)`, `redactSecret(text, secret)` | Reads `TTL_RADAR_SECRET` or `--secret-file`. Never logs the secret |
+| `signer.ts` | `loadSigner(input)` returns `{ publicKey, sign, redact }` | Reads `TTL_RADAR_SECRET` or `--secret-file`. The secret stays inside the signer and is never logged |
 | `index.ts` | re-exports | Public API of the core package |
 
 ## Design choices
@@ -35,4 +35,4 @@ TTL Radar is a command-line tool with two packages. `packages/core` holds all lo
 - **Packing.** First fit decreasing by the largest share of any limit, then a check against the lower bound. The lower bound is the largest of: entries over the entry limit, write bytes over the write limit, read bytes over the read limit, key bytes over the space left in one transaction. When the result equals the lower bound the split is proven to be the fewest.
 - **Resume.** No progress file. Every run reads the state from the network again. A second run sends only batches that still hold archived entries. Each transaction uses the account's next sequence number, so a transaction from an interrupted run and a new one cannot both succeed.
 - **Fee ceiling.** Before each send the tool adds the fee already charged to the maximum fee of the next transaction. If the sum is over `--max-total-fee`, it stops before signing.
-- **Keys.** The secret is read once into a `Keypair`. It is never printed, logged or written. Error messages pass through `redactSecret`.
+- **Keys.** The secret is read once into a `Keypair`. It is never printed, logged or written. Error messages pass through `signer.redact`.
