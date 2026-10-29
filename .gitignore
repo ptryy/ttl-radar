@@ -1,0 +1,9 @@
+node_modules/
+lib/
+coverage/
+*.log
+.env
+.env.*
+*.secret
+examples/test-contract/target/
+out/
