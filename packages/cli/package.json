@@ -10,7 +10,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@stellar/stellar-sdk": "17.2.1",
+    "@stellar/stellar-sdk": "16.4.1",
     "@ttl-radar/core": "workspace:*",
     "commander": "14.0.3"
   }
