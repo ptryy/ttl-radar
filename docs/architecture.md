@@ -32,7 +32,7 @@ TTL Radar is a command-line tool with two packages. `packages/core` holds all lo
 ## Design choices
 
 - **Key source.** The network cannot list a contract's keys. The key file is the main source. StellarExpert is a second source for keys only.
-- **Packing.** First fit decreasing by the largest share of any limit, then a check against the lower bound. The lower bound is the largest of: entries over the entry limit, write bytes over the write limit, read bytes over the read limit, key bytes over the space left in one transaction. When the result equals the lower bound the split is proven to be the fewest.
+- **Packing.** First fit decreasing by the largest share of any limit. On lists of up to 40 items, a bounded search then tries to remove any batch above the lower bound. The result is checked against the lower bound. The lower bound is the largest of: entries over the entry limit, write bytes over the write limit, read bytes over the read limit, key bytes over the space left in one transaction. When the result equals the lower bound the split is proven to be the fewest. Otherwise the result reports `provenMinimal: false`.
 - **Resume.** No progress file. Every run reads the state from the network again. A second run sends only batches that still hold archived entries. Each transaction uses the account's next sequence number, so a transaction from an interrupted run and a new one cannot both succeed.
 - **Fee ceiling.** Before each send the tool adds the fee already charged to the maximum fee of the next transaction. If the sum is over `--max-total-fee`, it stops before signing.
 - **Keys.** The secret is read once into a `Keypair`. It is never printed, logged or written. Error messages pass through `signer.redact`.

@@ -11,7 +11,7 @@ Scope text: "reads the per-transaction limits from the network at run time and s
 | NL-01 | Read limits from a recorded mainnet config response | All per-transaction limits are parsed from the config setting entries |
 | NL-02 | Read limits from a recorded testnet config response | Same, with the testnet values |
 | NL-03 | One config setting entry is missing from the response | Error that names the missing setting. No default value is used |
-| NL-04 | Source scan for limit numbers | No file under `packages/core/src` contains 200, 132096, 200000 or 400 as a literal limit |
+| NL-04 | Source scan for limit numbers | No file under `packages/*/src` contains 200, 132096, 200000 or 400 as a literal limit |
 | LE-01 | 0 items | 0 batches, lower bound 0 |
 | LE-02 | 450 small items, entries bind (200 per tx) | 3 batches, lower bound 3, proven minimal |
 | LE-03 | Items whose bytes bind before the entry count does | Every batch stays under the write byte and read byte limits |
@@ -22,6 +22,11 @@ Scope text: "reads the per-transaction limits from the network at run time and s
 | LE-08 | Same input twice | Same batches in the same order (deterministic) |
 | LE-09 | Packing is worse than the lower bound | Result reports both numbers and `provenMinimal: false` |
 | LE-10 | Recorded mainnet config and recorded testnet config | The engine runs on both and every batch fits the config it was given |
+| LE-11 | A 131,172-byte contract code entry on each recorded config | It fits one transaction, with or without a margin |
+| LE-12 | Two 65,000-byte entries with a margin set | `provenMinimal` is measured against the network limits, so it is false when the margin adds a batch |
+| LE-13 | Entry data size from the RPC | Counted as a full ledger entry, 8 bytes more |
+| LE-14 | Odd prime limits no source file could hold | Every batch obeys them |
+| LE-15 | Six large entries where first fit decreasing needs one batch too many | The bounded search on short lists reaches the lower bound |
 
 ## Deliverable 2: `plan`
 

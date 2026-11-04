@@ -1,0 +1,45 @@
+{
+  "network": "mainnet",
+  "rpcUrl": "https://mainnet.sorobanrpc.com",
+  "recordedAt": "2026-10-29T14:58:36.408Z",
+  "method": "getLedgerEntries",
+  "keys": [
+    "AAAACAAAAAI=",
+    "AAAACAAAAA8=",
+    "AAAACAAAAAU=",
+    "AAAACAAAAAk="
+  ],
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "entries": [
+        {
+          "key": "AAAACAAAAAI=",
+          "xdr": "AAAACAAAAAIAAAfQAAYagAAAB9AABIgoAAAAyAADDUAAAADIAAIEAAAAAAAAAAMNAAAAAAAABOIAAAAAAAAA3wAAAACy0F4A////////vZgAAAAAAAAnEAAAE4g=",
+          "lastModifiedLedgerSeq": 65080525,
+          "extXdr": "AAAAAA=="
+        },
+        {
+          "key": "AAAACAAAAA8=",
+          "xdr": "AAAACAAAAA8AAAGQAAAAAAAAAbU=",
+          "lastModifiedLedgerSeq": 65080525,
+          "extXdr": "AAAAAA=="
+        },
+        {
+          "key": "AAAACAAAAAU=",
+          "xdr": "AAAACAAAAAUADS8AAAIEAAAAAAAAAADL",
+          "lastModifiedLedgerSeq": 65080525,
+          "extXdr": "AAAAAA=="
+        },
+        {
+          "key": "AAAACAAAAAk=",
+          "xdr": "AAAACAAAAAkAAQAA",
+          "lastModifiedLedgerSeq": 57941156,
+          "extXdr": "AAAAAA=="
+        }
+      ],
+      "latestLedger": 65200026
+    }
+  }
+}

@@ -34,7 +34,7 @@ export interface PackItem {
 }
 
 export interface PackOptions {
-  /** Share of each byte limit kept free as a margin, from 0 to 0.5. Default 0.02. */
+  /** Share of each byte limit kept free as a margin, from 0 to 0.5. Default 0, because entry sizes are exact and the simulation step re-checks resources. */
   marginRatio?: number;
   /** Envelope bytes that do not come from footprint keys. Default 1024. */
   txOverheadBytes?: number;

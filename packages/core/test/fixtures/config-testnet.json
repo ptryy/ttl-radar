@@ -1,0 +1,45 @@
+{
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "recordedAt": "2026-10-29T14:58:37.351Z",
+  "method": "getLedgerEntries",
+  "keys": [
+    "AAAACAAAAAI=",
+    "AAAACAAAAA8=",
+    "AAAACAAAAAU=",
+    "AAAACAAAAAk="
+  ],
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "entries": [
+        {
+          "key": "AAAACAAAAAI=",
+          "xdr": "AAAACAAAAAIAAAfQAAYagAAAB9AABIgoAAAAyAADDUAAAADIAAIEAAAAAAAAAAMNAAAAAAAABOIAAAAAAAAA3wAAAAGhO4YA////////vZgAAAAAAAAnEAAAE4g=",
+          "lastModifiedLedgerSeq": 5385212,
+          "extXdr": "AAAAAA=="
+        },
+        {
+          "key": "AAAACAAAAA8=",
+          "xdr": "AAAACAAAAA8AAAGQAAAAAAAAAbU=",
+          "lastModifiedLedgerSeq": 5194532,
+          "extXdr": "AAAAAA=="
+        },
+        {
+          "key": "AAAACAAAAAU=",
+          "xdr": "AAAACAAAAAUADS8AAAIEAAAAAAAAAADL",
+          "lastModifiedLedgerSeq": 5194532,
+          "extXdr": "AAAAAA=="
+        },
+        {
+          "key": "AAAACAAAAAk=",
+          "xdr": "AAAACAAAAAkAAQAA",
+          "lastModifiedLedgerSeq": 702,
+          "extXdr": "AAAAAA=="
+        }
+      ],
+      "latestLedger": 5452455
+    }
+  }
+}
