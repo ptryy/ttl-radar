@@ -1,0 +1,70 @@
+import { Command, CommanderError } from "commander";
+import type { Signer } from "@ttl-radar/core";
+import { defaultDeps, type CliDeps } from "./deps.js";
+import { sanitizeOutput } from "./sanitize-output.js";
+import { runPlanCommand } from "./plan-command.js";
+import { EXIT_FAILED, runRestoreCommand } from "./restore-command.js";
+
+/** Parses the arguments, runs one command and returns the exit code. Never throws. */
+export async function runCli(argv: string[], overrides: Partial<CliDeps> = {}): Promise<number> {
+  const raw: CliDeps = { ...defaultDeps(), ...overrides };
+  let redact = (text: string): string => text;
+  let exitCode = 0;
+  // Every byte printed goes through the signer's redaction and then the key pattern and control character filter.
+  const clean = (text: string): string => sanitizeOutput(redact(text));
+  const deps: CliDeps = { ...raw, stdout: (t) => raw.stdout(clean(t)), stderr: (t) => raw.stderr(clean(t)) };
+
+  const program = new Command();
+  program
+    .name("ttl-radar")
+    .description("Plan and run Soroban restores that are too large for one transaction")
+    .exitOverride()
+    .configureOutput({
+      writeOut: (text) => deps.stdout(text),
+      writeErr: (text) => deps.stderr(text),
+    });
+
+  program
+    .command("plan")
+    .description("Show which entries are archived, the transactions a restore needs and the fee of each. Signs nothing.")
+    .argument("<contract-id>", "contract ID (C...)")
+    .requiredOption("--network <name>", "mainnet or testnet")
+    .option("--rpc-url <url>", "Soroban RPC endpoint, default from the network")
+    .option("--keys <file>", "key file with the contract's persistent data keys")
+    .option("--from-explorer", "read the data keys from the StellarExpert API instead of a key file")
+    .option("--json <file>", "write the plan as JSON, the input of restore")
+    .option("--show-keys", "list the ledger keys of every transaction in the table")
+    .option("--inclusion-fee <stroops>", "inclusion fee of each transaction in stroops")
+    .action(async (contractId: string, options) => {
+      exitCode = await runPlanCommand(contractId, options, deps);
+    });
+
+  program
+    .command("restore")
+    .description("Run a plan: simulate, sign and send each transaction, or export them unsigned.")
+    .argument("<plan-file>", "plan JSON written by `plan --json`")
+    .option("--network <name>", "mainnet or testnet, must match the plan. Required for a mainnet plan")
+    .option("--rpc-url <url>", "Soroban RPC endpoint, default from the plan's network")
+    .option("--max-total-fee <xlm>", "stop before the total fee would pass this amount, in XLM")
+    .option("--secret-file <file>", "file with the signing key, otherwise TTL_RADAR_SECRET is used")
+    .option("--unsigned", "export each transaction as unsigned XDR instead of sending it")
+    .option("--source <public-key>", "source account of the exported transactions (with --unsigned)")
+    .option("--out <file>", "write the unsigned transactions to this file (with --unsigned)")
+    .option("--inclusion-fee <stroops>", "inclusion fee of each transaction in stroops, replaces the plan value")
+    .option("--tx-timeout <seconds>", "seconds each transaction stays valid, default 300 (3600 with --unsigned)")
+    .action(async (planFile: string, options) => {
+      exitCode = await runRestoreCommand(planFile, options, deps, (signer: Signer) => {
+        redact = (text) => signer.redact(text);
+      });
+    });
+
+  try {
+    await program.parseAsync(argv, { from: "user" });
+    return exitCode;
+  } catch (err) {
+    if (err instanceof CommanderError) return err.exitCode;
+    const message = err instanceof Error ? err.message : "unknown error";
+    deps.stderr(`error: ${redact(message)}\n`);
+    return EXIT_FAILED;
+  }
+}

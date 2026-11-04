@@ -34,7 +34,7 @@ ttl-radar plan <CONTRACT_ID> --network mainnet --keys keys.json
 - which ledger keys go into each transaction
 - the simulated fee of each transaction and the total
 
-Entries that are already live are skipped. Nothing is signed or sent. Add `--json` to save the plan as a file.
+Entries that are already live are skipped. Nothing is signed or sent. Add `--json plan.json` to save the plan as a file, and `--show-keys` to list the keys of each transaction in the table.
 
 The network has no way to list a contract's storage keys. `plan` finds the instance and code entries from the contract ID. Data entries come from a key file, or from the StellarExpert API with `--from-explorer`:
 
@@ -51,10 +51,13 @@ ttl-radar restore plan.json --max-total-fee 5
 ```
 
 - Each transaction is simulated again right before it is sent.
-- `--max-total-fee` (in XLM) stops the run before the total goes over the limit.
+- `--max-total-fee` (in XLM) stops the run before the total goes over the limit. The limit applies to each run, so the same command run again gets a new budget. On mainnet it is required, and each sent transaction counts at the most it could cost.
+- A mainnet plan also needs `--network mainnet`, so the network is confirmed on the command line. Before the first signature the tool prints the network, contract, source account, transaction count and planned fee.
+- A plan file that bids an inclusion fee above 0.1 XLM per transaction is refused unless you pass `--inclusion-fee`.
 - If a transaction fails or the run is interrupted, run the same command again. It continues from the first entry that is still archived and never pays twice for an entry that is already live.
 - The signing key is read from the `TTL_RADAR_SECRET` environment variable or `--secret-file`. It stays on your machine and is never logged.
-- `--unsigned` writes each transaction as XDR for an external signer instead of sending it.
+- `--unsigned --source <public key> --out unsigned.json` writes each transaction as XDR for an external signer instead of sending it. Each entry has its order, sequence number and expiry time. Sign and submit them in order and wait for each to succeed. They stay valid for an hour unless you set `--tx-timeout <seconds>`.
+- Exit code 0 means done, 1 means an error or a failed transaction, and 2 means the run stopped at the fee ceiling. Run the same command again to continue after 1 or 2.
 
 ### Networks
 

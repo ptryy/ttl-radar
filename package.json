@@ -7,7 +7,7 @@
   "packageManager": "pnpm@10.28.0",
   "scripts": {
     "compile": "pnpm -r compile",
-    "typecheck": "pnpm -r typecheck",
+    "typecheck": "pnpm -r compile && pnpm -r typecheck",
     "lint": "eslint .",
     "test": "vitest run",
     "check": "pnpm lint && pnpm typecheck && pnpm test",

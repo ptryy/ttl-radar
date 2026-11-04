@@ -1,2 +1,11 @@
 #!/usr/bin/env node
-console.log("ttl-radar: commands are being built");
+import { runCli } from "./program.js";
+
+runCli(process.argv.slice(2)).then(
+  (code) => {
+    process.exitCode = code;
+  },
+  () => {
+    process.exitCode = 1;
+  },
+);

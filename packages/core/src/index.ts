@@ -9,3 +9,7 @@ export * from "./restore-tx.js";
 export * from "./signer.js";
 export * from "./fees.js";
 export * from "./plan-schema.js";
+export * from "./restore-guards.js";
+export * from "./planner.js";
+export * from "./restorer.js";
+export * from "./plan-format.js";
