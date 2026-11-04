@@ -1,0 +1,12 @@
+StellarExpert: 2 rows read, 2 persistent keys kept (dropped 0 not persistent, 0 of another contract, 0 invalid)
+warning: the StellarExpert list may be incomplete. The plan covers only the keys it returned.
+Contract CBM57KNFJGVXBCZWBZZRDAOBZVSCOTSEWWQ4RIIAM2GCX3LHCVMFWCHI on mainnet, ledger 65298070
+Entries checked: 4. Archived: 3. Live (skipped): 1. Missing: 0.
+Transactions: 1 (the fewest possible). Limit that binds: entries.
+
+Tx  Entries  Resource fee (XLM)  Total fee (XLM)
+--  -------  ------------------  ---------------
+1         3           0.1548430        0.1548530
+
+Total fee: 0.1548530 XLM. Nothing was signed or sent.
+Plan written to evidence/plans/cbm57k-mainnet-plan.json

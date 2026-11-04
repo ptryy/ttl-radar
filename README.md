@@ -2,7 +2,7 @@
 
 Plan and run Soroban restores that are too large for one transaction.
 
-> **Status: in development.** The first release (`plan` and `restore`) is being built now. The commands below describe the planned interface and do not work yet. Watch or star the repo to hear when the first version is out.
+> **Status: first release in progress.** The `plan` and `restore` commands are built and tested. Testnet restore is done (see `evidence/testnet-restore.md`). Mainnet plan is done (see `evidence/plans/`). Mainnet restore is pending, and a prepared command is in `evidence/mainnet-restore-command.md`. The package is not on npm yet.
 
 ## Why this exists
 

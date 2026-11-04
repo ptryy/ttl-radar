@@ -1,0 +1,13 @@
+Signing for CA373HFZCBPUI7IR5BHYGVMCDJOO4PIP22VHERTDISUW6RYECNCJS43F on testnet from account GBHBJH4MG6GPNVPZLB5AOLTDWGDOI3H7GDATDIMMCAWH3VXTLTR26MHQ: 13 transactions, planned fee 7.9569520 XLM, ceiling 2.0000000 XLM
+transaction 1: sending, hash a4dd9220a5d6d93fd4dc9eeda9e951f12893f886b3e57bc39af1657f6c7e9d06, waiting for the result
+transaction 1: 200 entries restored, a4dd9220a5d6d93fd4dc9eeda9e951f12893f886b3e57bc39af1657f6c7e9d06
+transaction 2: sending, hash c17654a7905ac522a0342de86356b528e9c2d1927e4b034cdaac1cc55f88a84b, waiting for the result
+transaction 2: 200 entries restored, c17654a7905ac522a0342de86356b528e9c2d1927e4b034cdaac1cc55f88a84b
+transaction 3: sending, hash 8cd8c93b9dd2bda336a2c98d5d40c07cedcf3b36aa231213dff80e93202a4079, waiting for the result
+transaction 3: 200 entries restored, 8cd8c93b9dd2bda336a2c98d5d40c07cedcf3b36aa231213dff80e93202a4079
+warning: transaction 4 could cost up to 6553974 stroops, which passes the fee ceiling. Stopped.
+Tx 1: 200 entries restored, fee 0.5891644 XLM, hash a4dd9220a5d6d93fd4dc9eeda9e951f12893f886b3e57bc39af1657f6c7e9d06
+Tx 2: 200 entries restored, fee 0.5891644 XLM, hash c17654a7905ac522a0342de86356b528e9c2d1927e4b034cdaac1cc55f88a84b
+Tx 3: 200 entries restored, fee 0.5891644 XLM, hash 8cd8c93b9dd2bda336a2c98d5d40c07cedcf3b36aa231213dff80e93202a4079
+Stopped before transaction 4: it could cost up to 0.6553974 XLM, 1.7674932 XLM is spent and the ceiling is 2.0000000 XLM. Run the same command with a higher --max-total-fee to continue.
+Not finished: 3 transactions sent, fee charged 1.7674932 XLM.

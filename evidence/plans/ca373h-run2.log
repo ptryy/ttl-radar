@@ -1,0 +1,38 @@
+Signing for CA373HFZCBPUI7IR5BHYGVMCDJOO4PIP22VHERTDISUW6RYECNCJS43F on testnet from account GBHBJH4MG6GPNVPZLB5AOLTDWGDOI3H7GDATDIMMCAWH3VXTLTR26MHQ: 13 transactions, planned fee 7.9569520 XLM, ceiling 20.0000000 XLM
+transaction 1: every entry is already live, skipped
+transaction 2: every entry is already live, skipped
+transaction 3: every entry is already live, skipped
+transaction 4: sending, hash feab4194f7779e4af05fc189cfbb710a49af971330f77c4caff050d9fae4c1fb, waiting for the result
+transaction 4: 200 entries restored, feab4194f7779e4af05fc189cfbb710a49af971330f77c4caff050d9fae4c1fb
+transaction 5: sending, hash 6c8310a1aca326a386e62e7294342b30f4d98f046f2b1df77df5e9549513d404, waiting for the result
+transaction 5: 200 entries restored, 6c8310a1aca326a386e62e7294342b30f4d98f046f2b1df77df5e9549513d404
+transaction 6: sending, hash d93ec7dee976288b7755df61bdac9fa415df8f25c94a2e95e99f0cdfbf752172, waiting for the result
+transaction 6: 200 entries restored, d93ec7dee976288b7755df61bdac9fa415df8f25c94a2e95e99f0cdfbf752172
+transaction 7: sending, hash 3656712ad9505d7aed066830d1be3619d605a4f18fc185d9a9b665b929aae000, waiting for the result
+transaction 7: 200 entries restored, 3656712ad9505d7aed066830d1be3619d605a4f18fc185d9a9b665b929aae000
+transaction 8: sending, hash 38122eb57741ee3462c4de103e5ae75dc8c838bccdb41e41e573d793ba87d40f, waiting for the result
+transaction 8: 200 entries restored, 38122eb57741ee3462c4de103e5ae75dc8c838bccdb41e41e573d793ba87d40f
+transaction 9: sending, hash f8736394f081650e210b7e01e91b891c0149cae16856a66f0b526b346936da3a, waiting for the result
+transaction 9: 200 entries restored, f8736394f081650e210b7e01e91b891c0149cae16856a66f0b526b346936da3a
+transaction 10: sending, hash 92e986b1611fbcde9b6cf51f05e83351a8657841c77911091fde788396af048a, waiting for the result
+transaction 10: 200 entries restored, 92e986b1611fbcde9b6cf51f05e83351a8657841c77911091fde788396af048a
+transaction 11: sending, hash 1326d44aa61581d9ae215c97d2b25dabbb16040c162d6c7873cd8f8173ab3833, waiting for the result
+transaction 11: 200 entries restored, 1326d44aa61581d9ae215c97d2b25dabbb16040c162d6c7873cd8f8173ab3833
+transaction 12: sending, hash 24a03a4664cbe171a3ebff895d8832bca20446ae017987dafc4c5fa29cc008ce, waiting for the result
+transaction 12: 200 entries restored, 24a03a4664cbe171a3ebff895d8832bca20446ae017987dafc4c5fa29cc008ce
+transaction 13: sending, hash 3af3e7c74cfcdac063a18dad1d38cac7df6f05418965cb18373223e1f6cb3c6e, waiting for the result
+transaction 13: 169 entries restored, 3af3e7c74cfcdac063a18dad1d38cac7df6f05418965cb18373223e1f6cb3c6e
+Tx 4: 200 entries restored, fee 0.5891644 XLM, hash feab4194f7779e4af05fc189cfbb710a49af971330f77c4caff050d9fae4c1fb
+Tx 5: 200 entries restored, fee 0.5891644 XLM, hash 6c8310a1aca326a386e62e7294342b30f4d98f046f2b1df77df5e9549513d404
+Tx 6: 200 entries restored, fee 0.5891644 XLM, hash d93ec7dee976288b7755df61bdac9fa415df8f25c94a2e95e99f0cdfbf752172
+Tx 7: 200 entries restored, fee 0.5529387 XLM, hash 3656712ad9505d7aed066830d1be3619d605a4f18fc185d9a9b665b929aae000
+Tx 8: 200 entries restored, fee 0.5267063 XLM, hash 38122eb57741ee3462c4de103e5ae75dc8c838bccdb41e41e573d793ba87d40f
+Tx 9: 200 entries restored, fee 0.5267063 XLM, hash f8736394f081650e210b7e01e91b891c0149cae16856a66f0b526b346936da3a
+Tx 10: 200 entries restored, fee 0.5267063 XLM, hash 92e986b1611fbcde9b6cf51f05e83351a8657841c77911091fde788396af048a
+Tx 11: 200 entries restored, fee 0.5267063 XLM, hash 1326d44aa61581d9ae215c97d2b25dabbb16040c162d6c7873cd8f8173ab3833
+Tx 12: 200 entries restored, fee 0.5267063 XLM, hash 24a03a4664cbe171a3ebff895d8832bca20446ae017987dafc4c5fa29cc008ce
+Tx 13: 169 entries restored, fee 0.4445930 XLM, hash 3af3e7c74cfcdac063a18dad1d38cac7df6f05418965cb18373223e1f6cb3c6e
+Tx 1: every entry is already live, skipped
+Tx 2: every entry is already live, skipped
+Tx 3: every entry is already live, skipped
+Done: 10 transactions sent, fee charged 5.3985564 XLM.

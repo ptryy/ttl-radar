@@ -1,0 +1,28 @@
+StellarExpert: 3302 rows read, 3302 persistent keys kept (dropped 0 not persistent, 0 of another contract, 0 invalid)
+warning: the StellarExpert list may be incomplete. The plan covers only the keys it returned.
+Contract CA4OG7HZZZ2D5KMY6JIGBBKGV3TOWQUCFHIXKLGOV57I3RDHENGE6QI7 on testnet, ledger 5550400
+Entries checked: 3304. Archived: 3303. Live (skipped): 1. Missing: 0.
+Transactions: 17 (the fewest possible). Limit that binds: entries.
+
+Tx  Entries  Resource fee (XLM)  Total fee (XLM)
+--  -------  ------------------  ---------------
+1       200           0.7905116        0.7905216
+2       200           0.7905116        0.7905216
+3       200           0.7905116        0.7905216
+4       200           0.7905116        0.7905216
+5       200           0.7905116        0.7905216
+6       200           0.7905116        0.7905216
+7       200           0.7905116        0.7905216
+8       200           0.7905116        0.7905216
+9       200           0.7786930        0.7787030
+10      200           0.7746475        0.7746575
+11      200           0.7746475        0.7746575
+12      200           0.7746475        0.7746575
+13      200           0.7746475        0.7746575
+14      200           0.7746475        0.7746575
+15      200           0.7746475        0.7746575
+16      200           0.7746475        0.7746575
+17      103           0.3976754        0.3976854
+
+Total fee: 12.9231637 XLM. Nothing was signed or sent.
+Plan written to evidence/plans/ca4og-plan.json

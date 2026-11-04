@@ -1,0 +1,33 @@
+StellarExpert: 4410 rows read, 4410 persistent keys kept (dropped 0 not persistent, 0 of another contract, 0 invalid)
+warning: the StellarExpert list may be incomplete. The plan covers only the keys it returned.
+Contract CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV on mainnet, ledger 65298066
+Entries checked: 4411. Archived: 4282. Live (skipped): 129. Missing: 0.
+Transactions: 22 (the fewest possible). Limit that binds: entries.
+
+Tx  Entries  Resource fee (XLM)  Total fee (XLM)
+--  -------  ------------------  ---------------
+1       200           8.6496783        8.6496883
+2       200           8.6496783        8.6496883
+3       200           8.6496783        8.6496883
+4       200           8.6496783        8.6496883
+5       200           8.6496783        8.6496883
+6       200           8.6496783        8.6496883
+7       200           8.6496783        8.6496883
+8       200           8.6496783        8.6496883
+9       200           8.6496783        8.6496883
+10      200           8.6496783        8.6496883
+11      200           8.6496783        8.6496883
+12      200           8.6496783        8.6496883
+13      200           8.6496783        8.6496883
+14      200           8.6496783        8.6496883
+15      200           8.6496783        8.6496883
+16      200           8.6496783        8.6496883
+17      200           8.6496783        8.6496883
+18      200           8.6496783        8.6496883
+19      200           8.6496783        8.6496883
+20      200           8.6496783        8.6496883
+21      200           8.6496783        8.6496883
+22       82           3.5466733        3.5466833
+
+Total fee: 185.1901376 XLM. Nothing was signed or sent.
+Plan written to evidence/plans/cb23wr-mainnet-plan.json
