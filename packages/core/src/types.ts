@@ -65,7 +65,7 @@ export interface EntryState {
   key: string;
   status: EntryStatus;
   liveUntilLedgerSeq?: number;
-  /** Size of the entry XDR when the RPC returns the entry. */
+  /** Size of the full LedgerEntry XDR (entry data plus 8 bytes), as the limit engine counts it. */
   entryBytes?: number;
   keyBytes: number;
 }
