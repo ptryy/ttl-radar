@@ -57,7 +57,7 @@ ttl-radar restore plan.json --max-total-fee 5
 - If a transaction fails or the run is interrupted, run the same command again. It continues from the first entry that is still archived and never pays twice for an entry that is already live.
 - The signing key is read from the `TTL_RADAR_SECRET` environment variable or `--secret-file`. It stays on your machine and is never logged.
 - `--unsigned --source <public key> --out unsigned.json` writes each transaction as XDR for an external signer instead of sending it. Each entry has its order, sequence number and expiry time. Sign and submit them in order and wait for each to succeed. They stay valid for an hour unless you set `--tx-timeout <seconds>`.
-- Exit code 0 means done, 1 means an error or a failed transaction, and 2 means the run stopped at the fee ceiling. Run the same command again to continue after 1 or 2.
+- Exit code 0 means done, 1 means an error or a failed transaction, and 2 means the run stopped at the fee ceiling. After 1, run the same command again to continue. After 2, run it again with a `--max-total-fee` that covers the transactions left, because each run gets a new budget.
 
 ### Networks
 

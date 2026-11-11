@@ -1,6 +1,6 @@
-# Mainnet restore command (prepared, not run)
+# Mainnet restore command
 
-This page prepares the restore of one mainnet contract. Nothing here was sent. The plan below was built with a read-only `plan` run on 4 November 2026 against `https://mainnet.sorobanrpc.com`. The operator picks the wallet and runs the command.
+This page prepares the restore of one mainnet contract. It was run with Variant 2 on 11 November 2026. The hash and the logs are in `evidence/mainnet-restore.md`. The plan below was built with a read-only `plan` run on 4 November 2026 against `https://mainnet.sorobanrpc.com`. The operator picks the wallet and runs the command.
 
 Target contract: `CBM57KNFJGVXBCZWBZZRDAOBZVSCOTSEWWQ4RIIAM2GCX3LHCVMFWCHI`
 
@@ -25,7 +25,7 @@ The last line defines an alias for the current terminal. The commands below use 
 ## Before the run
 
 1. Pick a mainnet wallet that holds at least 1 XLM. A restore costs about 0.16 XLM, and the account must also keep its base reserve.
-2. Rebuild the plan right before the run, because entries can change state: `ttl-radar plan CBM57KNFJGVXBCZWBZZRDAOBZVSCOTSEWWQ4RIIAM2GCX3LHCVMFWCHI --network mainnet --from-explorer --json ~/ttl-radar-work/cbm57k-plan.json`
+2. Rebuild the plan right before the run, because entries can change state: `ttl-radar plan CBM57KNFJGVXBCZWBZZRDAOBZVSCOTSEWWQ4RIIAM2GCX3LHCVMFWCHI --network mainnet --keys evidence/plans/cbm57k-mainnet-keys.json --json ~/ttl-radar-work/cbm57k-plan.json`. The key file holds the 2 data keys that StellarExpert listed on 4 November. On 11 November the StellarExpert API returned HTTP 402, so `--from-explorer` did not work.
 3. Check that the table still shows 1 transaction and a total fee close to 0.155 XLM.
 
 ## Variant 1: export unsigned XDR (no key on this machine)
@@ -54,7 +54,7 @@ ttl-radar restore ~/ttl-radar-work/cbm57k-plan.json \
   --secret-file <PATH_TO_KEY_FILE>
 ```
 
-Do not use a testnet key here. A testnet account does not exist on mainnet, so the run would fail at the first send.
+Use a key whose account exists on mainnet. The run loads the source account before it builds any transaction, so a key with no mainnet account stops there with an error and sends nothing.
 
 ## Expected fee and ceiling
 
@@ -64,7 +64,7 @@ Do not use a testnet key here. A testnet account does not exist on mainnet, so t
 | Expected total fee | 0.1548530 XLM |
 | `--max-total-fee` | 0.5 XLM, about three times the expected fee, so a fee rise passes and a runaway fee stops the run |
 
-The restore re-simulates each transaction before it sends, and it stops before a send that would push the total past the ceiling. A stop exits with code 2. Run the same command again to continue. A second run after success sends 0 transactions.
+The restore re-simulates each transaction before it sends, and it stops before a send that would push the total past the ceiling. A stop exits with code 2. The ceiling applies to each run, so the same command run again gets a new budget of 0.5 XLM and can spend up to that again. Before you continue, read the fee in the stop message, and run again with a `--max-total-fee` that covers only the transactions left. A second run after success sends 0 transactions.
 
 ## After the run
 

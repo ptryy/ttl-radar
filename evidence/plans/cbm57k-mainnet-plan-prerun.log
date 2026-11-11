@@ -1,0 +1,10 @@
+Contract CBM57KNFJGVXBCZWBZZRDAOBZVSCOTSEWWQ4RIIAM2GCX3LHCVMFWCHI on mainnet, ledger 65419172
+Entries checked: 4. Archived: 3. Live (skipped): 1. Missing: 0.
+Transactions: 1 (the fewest possible). Limit that binds: entries.
+
+Tx  Entries  Resource fee (XLM)  Total fee (XLM)
+--  -------  ------------------  ---------------
+1         3           0.1548430        0.1548530
+
+Total fee: 0.1548530 XLM. Nothing was signed or sent.
+Plan written to ~/ttl-radar-work/cbm57k-plan.json

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "tool": "ttl-radar",
+  "network": "mainnet",
+  "networkPassphrase": "Public Global Stellar Network ; September 2015",
+  "contractId": "CBM57KNFJGVXBCZWBZZRDAOBZVSCOTSEWWQ4RIIAM2GCX3LHCVMFWCHI",
+  "createdAt": "2026-11-11T07:25:07.184Z",
+  "latestLedger": 65419172,
+  "keySource": "key-file",
+  "limits": {
+    "txMaxDiskReadEntries": 200,
+    "txMaxDiskReadBytes": 200000,
+    "txMaxWriteLedgerEntries": 200,
+    "txMaxWriteBytes": 132096,
+    "txMaxFootprintEntries": 400,
+    "txMaxSizeBytes": 132096,
+    "contractDataEntrySizeBytes": 65536,
+    "ledgerSeq": 65419172
+  },
+  "summary": {
+    "keysChecked": 4,
+    "archived": 3,
+    "live": 1,
+    "missing": 0,
+    "transactions": 1,
+    "lowerBound": 1,
+    "provenMinimal": true,
+    "bindingLimit": "entries",
+    "totalFee": "1548530"
+  },
+  "skipped": {
+    "live": [
+      "AAAABxgFFFaBa2bxLnc6Vvd8V5T6wbH7erbiLU+tWkEncPc+"
+    ],
+    "missing": []
+  },
+  "transactions": [
+    {
+      "keys": [
+        "AAAABgAAAAFZ36mlSatwizYOcxGBwc1kJ05EtaHIoQBmjCvtZxVYWwAAABAAAAABAAAAAgAAAA8AAAAHQmFsYW5jZQAAAAASAAAAAAAAAACekrcgBHG86Az8a3Hka3uIGfIHnC5XFUzJ11+941E0zwAAAAE=",
+        "AAAABgAAAAFZ36mlSatwizYOcxGBwc1kJ05EtaHIoQBmjCvtZxVYWwAAABAAAAABAAAAAgAAAA8AAAAHQmFsYW5jZQAAAAASAAAAAVnfqaVJq3CLNg5zEYHBzWQnTkS1ocihAGaMK+1nFVhbAAAAAQ==",
+        "AAAABgAAAAFZ36mlSatwizYOcxGBwc1kJ05EtaHIoQBmjCvtZxVYWwAAABQAAAAB"
+      ],
+      "entries": 3,
+      "writeBytes": 800,
+      "readBytes": 800,
+      "resourceFee": "1548430",
+      "inclusionFee": "100",
+      "totalFee": "1548530",
+      "index": 1
+    }
+  ]
+}
