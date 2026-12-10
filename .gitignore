@@ -8,3 +8,4 @@ coverage/
 *.secret
 examples/test-contract/target/
 out/
+*.pyc
