@@ -1,8 +1,8 @@
 # TTL Radar
 
-Plan and run Soroban restores that are too large for one transaction.
+Find the Soroban state that runs out first, extend it in transactions that fit the network limits, alert before an entry archives, and plan restores that are too large for one transaction.
 
-> **Status: sprint 1 is done.** The `plan` and `restore` commands are built and tested. Testnet restores are in `evidence/testnet-restore.md`. Mainnet plans are in `evidence/plans/`, and a mainnet restore ran on 11 November 2026 (`evidence/mainnet-restore.md`). The package is not on npm yet, so install it from source as shown below.
+> **Status: stage 2 is built.** `scan`, `extend` and `check` are built and tested. On testnet, `extend` moved 601 entries to 30 days in 2 transactions and `check` sent a webhook alert and held the repeat (`evidence/sprint2/live-tests.md`). The mainnet extension and the Telegram alert are next. `plan` and `restore` from stage 1 are unchanged (`evidence/testnet-restore.md`, `evidence/mainnet-restore.md`). The package is not on npm yet, so install it from source as shown below.
 
 ## Why this exists
 
@@ -196,7 +196,7 @@ TTL Radar reads these from the network every time it runs. They are network sett
 | Stage | Scope | Status |
 |---|---|---|
 | 1 | `plan` and `restore` on mainnet and testnet, with a tested limit engine | done (tag `sprint1`) |
-| 2 | `scan` to list entries by urgency, `extend` with a dry run and a fee ceiling on the same limit engine, `check` with thresholds, alerts by webhook and Telegram, and an exit code for CI | done |
+| 2 | `scan` to list entries by urgency, `extend` with a dry run and a fee ceiling on the same limit engine, `check` with thresholds, alerts by webhook and Telegram, and an exit code for CI | built, live tests in progress |
 | 3 | `watch` for many contracts from one configuration file, v1.0 on npm, core library as its own package, stellar-cli plugin (`stellar ttl-radar`) | planned |
 
 Not planned: a hosted service, a web dashboard, or anything that holds your keys.
