@@ -2,7 +2,7 @@
 
 Plan and run Soroban restores that are too large for one transaction.
 
-> **Status: first release in progress.** The `plan` and `restore` commands are built and tested. Testnet restore is done (see `evidence/testnet-restore.md`). Mainnet plan is done (see `evidence/plans/`). Mainnet restore is pending, and a prepared command is in `evidence/mainnet-restore-command.md`. The package is not on npm yet.
+> **Status: sprint 1 is done.** The `plan` and `restore` commands are built and tested. Testnet restores are in `evidence/testnet-restore.md`. Mainnet plans are in `evidence/plans/`, and a mainnet restore ran on 11 November 2026 (`evidence/mainnet-restore.md`). The package is not on npm yet, so install it from source as shown below.
 
 ## Why this exists
 
@@ -12,15 +12,21 @@ Restore has a hard size limit. One mainnet transaction can touch at most 200 ent
 
 Today the operator works out by hand which keys go into which transaction and what each one costs. TTL Radar does that work: it splits the restore into the fewest transactions that fit, shows the fee of each, and runs them safely.
 
-## Planned usage
+## Usage
 
-### Install
+### Install from source
+
+Requires Node 20 or later and pnpm.
 
 ```
-npm install -g ttl-radar
+git clone https://github.com/ptryy/ttl-radar.git
+cd ttl-radar
+pnpm install
+pnpm compile
+node packages/cli/lib/index.js --help
 ```
 
-Requires Node 20 or later. Not published yet.
+To get a `ttl-radar` command on your path, run `npm link` inside `packages/cli`. The npm package comes with the v1.0 release.
 
 ### Plan
 
@@ -79,7 +85,7 @@ TTL Radar reads these from the network every time it runs. They are network sett
 
 | Stage | Scope | Status |
 |---|---|---|
-| 1 | `plan` and `restore` on mainnet and testnet, with a tested limit engine | in progress |
+| 1 | `plan` and `restore` on mainnet and testnet, with a tested limit engine | done (tag `sprint1`) |
 | 2 | `scan` to list entries by urgency, `extend` planned with the same limit engine, `check` with thresholds, alerts by webhook and Telegram, exit code for CI | planned |
 | 3 | `watch` for many contracts from one configuration file, v1.0 on npm, core library as its own package, stellar-cli plugin (`stellar ttl-radar`) | planned |
 
