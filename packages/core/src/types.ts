@@ -40,7 +40,8 @@ export interface PackOptions {
   txOverheadBytes?: number;
 }
 
-export type BindingLimit = "entries" | "writeBytes" | "readBytes" | "txSize";
+/** The limit that sets a lower bound. `entries` is the restore entry limit, `footprintEntries` the extend one. */
+export type BindingLimit = "entries" | "footprintEntries" | "writeBytes" | "readBytes" | "txSize";
 
 export interface Batch {
   items: PackItem[];

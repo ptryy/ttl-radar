@@ -1,24 +1,13 @@
-// Splits restore items into few transactions that fit every per-transaction limit. First fit
+// Splits restore or extend items into few transactions that fit every per-transaction limit of the mode. First fit
 // decreasing gives the split. For small lists, a bounded search tries to remove any batch above the
 // lower bound. The result says whether its count is proven to be the fewest. Pure: no network,
 // no clock, same input gives the same output.
+import { capacityOf, isPositiveInt, type Capacity, type PackMode } from "./limit-capacity.js";
 import type { Batch, BindingLimit, NetworkLimits, PackItem, PackOptions, PackResult } from "./types.js";
 
-// Entry sizes are exact and the simulation step re-checks resources, so no byte margin by default.
-const DEFAULT_MARGIN_RATIO = 0;
-const DEFAULT_TX_OVERHEAD_BYTES = 1024;
-const MAX_MARGIN_RATIO = 0.5;
 // The search only runs on short lists, where a few large entries can leave first fit one batch high.
 const SEARCH_MAX_ITEMS = 40;
 const SEARCH_NODE_BUDGET = 150_000;
-
-/** Room in one restore transaction, after the margin and the envelope overhead. */
-interface Capacity {
-  entries: number;
-  writeBytes: number;
-  readBytes: number;
-  txSize: number;
-}
 
 /**
  * Bytes a full ledger entry adds to the entry data the RPC returns: the last modified ledger
@@ -48,47 +37,6 @@ export class EntryTooLargeError extends Error {
   }
 }
 
-function isPositiveInt(value: unknown): value is number {
-  return typeof value === "number" && Number.isSafeInteger(value) && value > 0;
-}
-
-function capacityOf(limits: NetworkLimits, options: PackOptions = {}, rawLimits = false): Capacity {
-  const requested = options.marginRatio ?? DEFAULT_MARGIN_RATIO;
-  const overhead = options.txOverheadBytes ?? DEFAULT_TX_OVERHEAD_BYTES;
-  if (typeof requested !== "number" || !Number.isFinite(requested) || requested < 0 || requested > MAX_MARGIN_RATIO) {
-    throw new RangeError(`marginRatio must be a number from 0 to ${MAX_MARGIN_RATIO}, got ${String(requested)}`);
-  }
-  // The raw capacity is the network limit less the fixed envelope allowance, so it is cautious on transaction size. The margin only shapes how batches are filled.
-  const margin = rawLimits ? 0 : requested;
-  if (!Number.isSafeInteger(overhead) || overhead < 0) {
-    throw new RangeError(`txOverheadBytes must be a non-negative integer, got ${String(overhead)}`);
-  }
-  const fields = [
-    "txMaxDiskReadEntries",
-    "txMaxDiskReadBytes",
-    "txMaxWriteLedgerEntries",
-    "txMaxWriteBytes",
-    "txMaxFootprintEntries",
-    "txMaxSizeBytes",
-  ] as const;
-  for (const field of fields) {
-    if (!isPositiveInt(limits[field])) {
-      throw new RangeError(`limit ${field} must be a positive integer, got ${String(limits[field])}`);
-    }
-  }
-  // A restored entry is read from the archive and written back, so every entry limit applies.
-  const capacity: Capacity = {
-    entries: Math.min(limits.txMaxDiskReadEntries, limits.txMaxWriteLedgerEntries, limits.txMaxFootprintEntries),
-    writeBytes: Math.floor(limits.txMaxWriteBytes * (1 - margin)),
-    readBytes: Math.floor(limits.txMaxDiskReadBytes * (1 - margin)),
-    txSize: Math.floor(limits.txMaxSizeBytes * (1 - margin)) - overhead,
-  };
-  for (const [name, value] of Object.entries(capacity)) {
-    if (value < 1) throw new RangeError(`the limits and options leave no ${name} capacity in a transaction`);
-  }
-  return capacity;
-}
-
 function validateItems(items: readonly PackItem[]): void {
   if (!Array.isArray(items)) throw new TypeError("items must be an array");
   const seen = new Set<string>();
@@ -113,25 +61,38 @@ function lowerBoundOf(items: readonly PackItem[], cap: Capacity): { lowerBound: 
   }
   // Order sets the tie break: the first dimension reaching the maximum is reported.
   const bounds: [BindingLimit, number][] = [
-    ["entries", Math.ceil(items.length / cap.entries)],
+    [cap.entriesLimit, Math.ceil(items.length / cap.entries)],
     ["writeBytes", Math.ceil(entryBytes / cap.writeBytes)],
     ["readBytes", Math.ceil(entryBytes / cap.readBytes)],
     ["txSize", Math.ceil(keyBytes / cap.txSize)],
   ];
-  let best: [BindingLimit, number] = ["entries", 0];
+  let best: [BindingLimit, number] = [cap.entriesLimit, 0];
   for (const bound of bounds) if (bound[1] > best[1]) best = bound;
   return { lowerBound: best[1], bindingLimit: best[0] };
 }
 
-/** Fewest transactions any split could use, from the totals and the limits. */
+function lowerBoundFor(mode: PackMode, items: readonly PackItem[], limits: NetworkLimits, options?: PackOptions) {
+  capacityOf(mode, limits, options);
+  validateItems(items);
+  return lowerBoundOf(items, capacityOf(mode, limits, options, true));
+}
+
+/** Fewest transactions any restore split could use, from the totals and the limits. */
 export function restoreLowerBound(
   items: readonly PackItem[],
   limits: NetworkLimits,
   options?: PackOptions,
 ): { lowerBound: number; bindingLimit: BindingLimit } {
-  capacityOf(limits, options);
-  validateItems(items);
-  return lowerBoundOf(items, capacityOf(limits, options, true));
+  return lowerBoundFor("restore", items, limits, options);
+}
+
+/** Fewest transactions any extend split could use, from the totals and the limits. */
+export function extendLowerBound(
+  items: readonly PackItem[],
+  limits: NetworkLimits,
+  options?: PackOptions,
+): { lowerBound: number; bindingLimit: BindingLimit } {
+  return lowerBoundFor("extend", items, limits, options);
 }
 
 /** Largest share of any per-transaction capacity this item takes. */
@@ -203,9 +164,9 @@ function searchSplit(sorted: readonly PackItem[], cap: Capacity, maxBatches: num
 }
 
 /** First fit decreasing by the largest share of any limit, a bounded search on short lists, then a check against the lower bound. */
-export function packRestore(items: readonly PackItem[], limits: NetworkLimits, options?: PackOptions): PackResult {
-  const cap = capacityOf(limits, options);
-  const raw = capacityOf(limits, options, true);
+function pack(mode: PackMode, items: readonly PackItem[], limits: NetworkLimits, options?: PackOptions): PackResult {
+  const cap = capacityOf(mode, limits, options);
+  const raw = capacityOf(mode, limits, options, true);
   validateItems(items);
   for (const item of items) checkFitsAlone(item, raw);
 
@@ -239,4 +200,14 @@ export function packRestore(items: readonly PackItem[], limits: NetworkLimits, o
     }
   }
   return { batches, lowerBound, provenMinimal: batches.length === lowerBound, bindingLimit };
+}
+
+/** Packs archived entries for restore. Entries are read from disk and written back, so every entry and byte limit applies. */
+export function packRestore(items: readonly PackItem[], limits: NetworkLimits, options?: PackOptions): PackResult {
+  return pack("restore", items, limits, options);
+}
+
+/** Packs live entries for TTL extension. Only the footprint entry count and the transaction size bind. */
+export function packExtend(items: readonly PackItem[], limits: NetworkLimits, options?: PackOptions): PackResult {
+  return pack("extend", items, limits, options);
 }

@@ -58,3 +58,28 @@ Response: `{ "_links": { "self", "prev", "next" }, "_embedded": { "records": [ .
 The end of the list is a page with no records. Checked on 29 October 2026 with the testnet contract `CACMNZBRXBK4ZSP5ARZAIRFANQ3NRMQUJQQNNLFGEJ3FKQ2U5NFU2NL6` (`limit=500` returned 200 rows). The API is behind Cloudflare and answers HTTP 429 (error 1015) after a burst of about ten fast requests.
 
 `fetchExplorerKeys` uses only `owner`, `durability`, `key` and `paging_token`. It rebuilds each `LedgerKey` from the contract ID and the key, and ignores `ttl`, `expired` and `value`. Entry state always comes from the RPC.
+
+## Extend footprint
+
+Question: which per-transaction limits bind an `ExtendFootprintTTLOp` that lists live entries in the read only footprint? A restore is bound by the disk read and write limits (200 entries). Since protocol 23 live entries are held in memory, so the disk read limits may not apply to an extension.
+
+Date: 10 December 2026, on testnet (`https://soroban-testnet.stellar.org`). The network limits read at ledger 6,178,944 were: 200 disk read entries, 200,000 disk read bytes, 200 write entries, 132,096 write bytes, 400 footprint entries, 132,096 transaction bytes.
+
+Method: `scripts/probe-extend-limits.mjs` simulates one `ExtendFootprintTTLOp` with `extendTo` 518,400 and the first N keys of the testnet contract `CCUKXV2E63U3LVREZWELPLT5QKBCYFCYOT4OAREFIA4RTJ66UUU7FOPF` (`Item(0)` to `Item(N-1)`, all live, see `evidence/sprint2/testnet-test-contracts.md`) in the read only footprint. The source account is the public key of the deployer, so no secret is needed. Nothing is signed or sent.
+
+| Keys | Result | Disk read bytes | Write bytes | Read only / read write | Instructions | Resource fee (stroops) | Envelope bytes |
+|---|---|---|---|---|---|---|---|
+| 400 | success | 0 | 0 | 400 / 0 | 0 | 109,627,808 | 30,536 |
+| 300 | success | 0 | 0 | 300 / 0 | 0 | 75,053,813 | 22,936 |
+| 200 | success | 0 | 0 | 200 / 0 | 0 | 39,045,595 | 15,336 |
+| 401 | error | not applicable | not applicable | not applicable | not applicable | not applicable | not applicable |
+
+The error for 401 keys was: `the simulation read more than 400 ledger entries, the most a transaction's footprint may hold`.
+
+Answer:
+
+- An extension of 400 live entries is accepted although the disk read entry limit is 200. The simulation reports 0 disk read bytes and 0 write bytes, so the disk read and write limits do not apply to live entries.
+- The footprint limit binds: 400 entries pass and 401 fail. The simulation keeps all keys in the read only footprint and leaves the read write footprint empty.
+- Each key of this contract is 76 bytes, so 400 keys make a 30,536 byte envelope, far under the 132,096 byte limit. The transaction size binds only when keys are long, so the limit engine counts key bytes against it.
+- The first 400 entries hold 121,600 bytes in total. That is below the 200,000 disk read byte limit, so this probe does not show whether a byte limit applies to live entries that total more. The limit engine does not count entry bytes for an extension. Run the probe again with larger live entries to check this.
+- The resource fee grows with the number of keys (about 274,000 stroops per key at this target). It is mostly rent for the new TTL, and `extend` reads it from the simulation like `restore` does.
