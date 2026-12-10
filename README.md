@@ -46,9 +46,62 @@ The network has no way to list a contract's storage keys. `plan` finds the insta
 
 ```json
 {
-  "persistent": ["COUNTER", { "xdr": "AAAAB..." }]
+  "persistent": ["COUNTER", { "xdr": "AAAAB..." }],
+  "temporary": ["SESSION"],
+  "balances": ["CTOKEN..."]
 }
 ```
+
+- `persistent` and `temporary` hold data keys of the contract. Each item is a symbol, `{ "xdr": "<ScVal>" }` or `{ "ledgerKey": "<LedgerKey>" }`.
+- `balances` holds token contract IDs. For each one, `scan` adds the balance key of the scanned contract in that token: the persistent entry with the key `Vec[Symbol("Balance"), Address(<scanned contract>)]`. This is the layout of the Stellar Asset Contract. A token with another layout can be scanned on its own, with its balance keys listed as `persistent` keys.
+- `plan` reads only `persistent`. The other two lists are checked but do not change the plan.
+
+### Scan
+
+```
+ttl-radar scan <CONTRACT_ID> --network mainnet --keys keys.json
+```
+
+`scan` reads the TTL of the contract's entries and lists them by urgency. It signs and sends nothing. The rows are the instance, the contract code, the data keys from the key sources, and the token balance keys of the contract:
+
+```
+Contract CCW34AQSWVBWDBH46ZEMJUV34XWRMZSNV7IK5DMH5TAOWTFUJJAGOVYO on testnet, ledger 6179041. Key source: key-file.
+Entries: 452. Live: 1. Archived: 451. Expired: 0. Missing: 0. TTL unknown: 0.
+
+State         Kind      Durability  TTL (ledgers)  TTL (days)  Key                    Contract
+------------  --------  ----------  -------------  ----------  ---------------------  -----------
+archived [1]  data      persistent              0         0.0  AAAAEA...AAAAAwAAAD4=  CCW3...OVYO
+archived [1]  data      persistent              0         0.0  AAAAEA...AAAAAwAAAD8=  CCW3...OVYO
+...
+archived [1]  instance  persistent              0         0.0  AAAAFA==               CCW3...OVYO
+live          code      persistent        1036670        60.0  AAAABz...T/p3dLnz5JU6  CCW3...OVYO
+
+[1] RPC returned TTL 0, a restore simulation confirmed the entry is archived
+
+Days are estimated at 5 seconds per ledger. Nothing was signed or sent.
+```
+
+Each row has a state:
+
+| State | Meaning |
+|---|---|
+| `live` | The TTL is not below the latest ledger |
+| `archived` | A persistent entry past its TTL. It can be restored with `plan` and `restore` |
+| `expired` | A temporary entry past its TTL. It is gone and cannot be restored |
+| `missing` | The RPC returned nothing for the key |
+| `ttl-unknown` | The entry exists but the RPC gave no usable TTL. A note says why |
+
+Rows are sorted with archived, expired and missing first, then `ttl-unknown`, then live entries by TTL from the lowest. Days are `ledgers x 5 / 86400`. The 5 seconds per ledger is an average, so days are an estimate. The same constant is in the JSON as `ledgerSeconds`.
+
+The RPC can return TTL 0 for a live persistent entry (stellar-rpc issue 990), and since protocol 23 it returns TTL 0 for an archived one too. For persistent keys with TTL 0, `scan` simulates one restore with those keys, in batches within the network limit, and never sends it. Keys the simulation keeps are `archived`. Keys it drops are live, and are shown as `ttl-unknown` because their real TTL is not known. If the simulation fails, the keys are `ttl-unknown` and are never guessed as archived.
+
+Key sources can be combined, and repeated keys are counted once:
+
+- `--keys <file>`: the key file below.
+- `--keys-url <url>`: an indexer that serves the same JSON. The address must be https (plain http only for localhost and 127.0.0.1). The answer is capped at 5 MB, the request times out after 10 seconds, redirects are refused, and a data key of another contract is rejected.
+- `--from-explorer`: persistent keys from the StellarExpert API.
+
+Add `--json scan.json` to save the result, or `--json -` to print only the JSON on standard output. The format is in [docs/scan-json.md](docs/scan-json.md) and [docs/scan-schema.json](docs/scan-schema.json).
 
 ### Restore
 
@@ -86,7 +139,7 @@ TTL Radar reads these from the network every time it runs. They are network sett
 | Stage | Scope | Status |
 |---|---|---|
 | 1 | `plan` and `restore` on mainnet and testnet, with a tested limit engine | done (tag `sprint1`) |
-| 2 | `scan` to list entries by urgency, `extend` planned with the same limit engine, `check` with thresholds, alerts by webhook and Telegram, exit code for CI | planned |
+| 2 | `scan` to list entries by urgency (built), `extend` planned with the same limit engine, `check` with thresholds, alerts by webhook and Telegram, exit code for CI | planned |
 | 3 | `watch` for many contracts from one configuration file, v1.0 on npm, core library as its own package, stellar-cli plugin (`stellar ttl-radar`) | planned |
 
 Not planned: a hosted service, a web dashboard, or anything that holds your keys.

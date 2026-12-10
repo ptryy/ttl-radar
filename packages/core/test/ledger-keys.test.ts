@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Address, xdr } from "@stellar/stellar-sdk";
 import {
-  MAX_KEY_FILE_KEYS,
   codeKeyFromInstance,
   contractDataKey,
   dedupeKeys,
@@ -9,8 +8,8 @@ import {
   keyBelongsToContract,
   keyFromBase64,
   keyToBase64,
-  parseKeyFile,
 } from "../src/ledger-keys.js";
+import { MAX_KEY_FILE_KEYS, parseKeyFile } from "../src/key-file.js";
 import { contractDataEntry, instanceEntry, testContractId } from "./helpers/fake-rpc.js";
 
 const CONTRACT = testContractId(1);
@@ -81,7 +80,7 @@ describe("parseKeyFile", () => {
     ["an array", []],
     ["null", null],
     ["a string", "COUNTER"],
-    ["an unknown top-level field", { persistent: [], temporary: [] }],
+    ["an unknown top-level field", { persistent: [], extra: [] }],
     ["a non-array persistent value", { persistent: "COUNTER" }],
     ["a missing persistent field", {}],
   ])("KF-03 rejects a key file that is %s", (_label, json) => {

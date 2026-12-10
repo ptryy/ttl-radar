@@ -33,7 +33,12 @@ export async function runPlanCommand(contractId: string, options: PlanOptions, d
   let keys: xdr.LedgerKey[] = [];
   let keySource: Plan["keySource"] = "contract-only";
   if (options.keys) {
-    keys = parseKeyFile(readJsonFile(options.keys, "key file"), contractId);
+    const file = readJsonFile(options.keys, "key file");
+    keys = parseKeyFile(file, contractId);
+    const extra = file as { temporary?: unknown[]; balances?: unknown[] };
+    if ((extra.temporary?.length ?? 0) > 0 || (extra.balances?.length ?? 0) > 0) {
+      deps.stderr("The key file has temporary or balances lists. plan restores persistent entries only and ignores them. Use scan to check them.\n");
+    }
     keySource = "key-file";
   } else if (options.fromExplorer) {
     const found = await fetchExplorerKeys(contractId, network, { fetchImpl: deps.fetchImpl });

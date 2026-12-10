@@ -20,7 +20,15 @@ TTL Radar is a command-line tool with two packages. `packages/core` holds all lo
 | `network-limits.ts` | `readNetworkLimits(rpc)`, `parseNetworkLimits(entries, ledgerSeq)`, `MissingConfigSettingError` | Config setting ids are named through `xdr.ConfigSettingId`, never as numbers |
 | `limit-engine.ts` | `packRestore`, `packExtend`, `restoreLowerBound`, `extendLowerBound` (all take `items, limits, options?`), `EntryTooLargeError` | Pure, no network. Restore and extend share one algorithm |
 | `limit-capacity.ts` | `capacityOf(mode, limits, options?, raw?)` | Room in one transaction for each mode, and the check of the limits the mode reads |
-| `ledger-keys.ts` | `contractDataKey`, `instanceKey`, `codeKeyFromInstance`, `parseKeyFile`, `keyToBase64`, `keyFromBase64`, `dedupeKeys`, `keyBelongsToContract` | Key file format is in the README |
+| `ledger-keys.ts` | `contractDataKey`, `instanceKey`, `codeKeyFromInstance`, `keyToBase64`, `keyFromBase64`, `dedupeKeys`, `keyBelongsToContract` | Key helpers, no file parsing |
+| `key-file.ts` | `parseKeyFile`, `parseScanKeyFile` | Key file format is in the README. `plan` uses the persistent list only, `scan` uses all three lists |
+| `balance-keys.ts` | `balanceKey(token, holder)` | `Vec[Symbol("Balance"), Address]` in the token contract, the Stellar Asset Contract layout |
+| `indexer-source.ts` | `fetchIndexerKeys(url, contractId, options?)`, `checkIndexerUrl` | Untrusted input: https only (http for localhost), timeout, size cap, no redirects, same validation as a key file |
+| `archive-probe.ts` | `probeZeroTtl(rpc, passphrase, keys)` | Simulates a restore to tell live from archived when the RPC reports TTL 0. Never signs or sends |
+| `scanner.ts` | `scanContract(input)`, `sortEntries`, `summarize` | Reads every entry in one pass, judges all rows against one latest ledger, sorts by urgency |
+| `scan-types.ts` | `ScanResult`, `ScanEntry`, `LEDGER_SECONDS` and the state lists | The shape of the scan JSON |
+| `scan-schema.ts` | `validateScan(json)` | A scan file is untrusted input. Matches `docs/scan-schema.json` |
+| `scan-format.ts` | `formatScanTable`, `scanToJson` | Terminal table with a summary line, and the JSON text |
 | `entry-state.ts` | `readEntryStates(rpc, keys)`, `readInstance(rpc, contractId)` | Pages the keys, rejects keys the RPC did not get asked for |
 | `explorer-source.ts` | `fetchExplorerKeys(contractId, network, options?)` | Untrusted input: decodes every row, keeps persistent keys of this contract only, caps the row count |
 | `restore-tx.ts` | `buildRestoreTx`, `simulateRestore` | One `RestoreFootprintOp` per transaction. The RPC footprint must be a subset of the requested keys |
@@ -29,6 +37,15 @@ TTL Radar is a command-line tool with two packages. `packages/core` holds all lo
 | `restorer.ts` | `runRestore(input)` | Step 6. Fee ceiling, resume by state, unsigned export |
 | `signer.ts` | `loadSigner(input)` returns `{ publicKey, sign, redact }` | Reads `TTL_RADAR_SECRET` or `--secret-file`. The secret stays inside the signer and is never logged |
 | `index.ts` | re-exports | Public API of the core package |
+
+## Scan flow
+
+1. Check that the RPC is on the requested network.
+2. Read the instance, derive the code key, and merge the keys of every source: key file, indexer, StellarExpert, and the balance keys built from the token list.
+3. Read all keys in one pass, so every row is judged against the same latest ledger.
+4. Judge each row: live, archived (persistent below the latest ledger), expired (temporary below it), missing, or ttl-unknown.
+5. For persistent entries that came back with TTL 0, simulate a restore to tell archived from live. If the simulation fails, the state stays ttl-unknown.
+6. Sort by urgency and write the table and the optional JSON.
 
 ## Design choices
 

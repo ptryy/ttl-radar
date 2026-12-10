@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ttl-radar scan result",
+  "description": "The file written by `ttl-radar scan --json`. See docs/scan-json.md.",
+  "type": "object",
+  "required": ["schema", "version", "network", "contractId", "latestLedger", "scannedAt", "ledgerSeconds", "keySources", "summary", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "ttl-radar/scan" },
+    "version": { "const": 1 },
+    "network": { "enum": ["mainnet", "testnet"] },
+    "contractId": { "$ref": "#/$defs/contractId" },
+    "latestLedger": { "type": "integer", "minimum": 0 },
+    "scannedAt": { "type": "string", "format": "date-time" },
+    "ledgerSeconds": { "const": 5 },
+    "keySources": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["key-file", "indexer", "stellar-expert", "contract-only"] }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["entries", "live", "archived", "expired", "missing", "ttlUnknown"],
+      "additionalProperties": false,
+      "properties": {
+        "entries": { "type": "integer", "minimum": 0 },
+        "live": { "type": "integer", "minimum": 0 },
+        "archived": { "type": "integer", "minimum": 0 },
+        "expired": { "type": "integer", "minimum": 0 },
+        "missing": { "type": "integer", "minimum": 0 },
+        "ttlUnknown": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "entries": { "type": "array", "items": { "$ref": "#/$defs/entry" } }
+  },
+  "$defs": {
+    "contractId": { "type": "string", "pattern": "^C[A-Z2-7]{55}$" },
+    "entry": {
+      "type": "object",
+      "required": ["kind", "durability", "state", "liveUntilLedgerSeq", "ttlLedgers", "ttlDays", "key", "contract"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["instance", "code", "data", "balance"] },
+        "durability": { "enum": ["persistent", "temporary"] },
+        "state": { "enum": ["live", "archived", "expired", "missing", "ttl-unknown"] },
+        "liveUntilLedgerSeq": { "type": ["integer", "null"], "minimum": 0 },
+        "ttlLedgers": { "type": ["integer", "null"] },
+        "ttlDays": { "type": ["number", "null"] },
+        "key": { "type": "string", "minLength": 1, "maxLength": 2048 },
+        "contract": { "$ref": "#/$defs/contractId" },
+        "note": { "type": "string", "maxLength": 256 }
+      }
+    }
+  }
+}

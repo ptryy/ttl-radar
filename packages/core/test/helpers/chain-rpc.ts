@@ -74,7 +74,7 @@ export interface Chain {
 const here = fileURLToPath(new URL(".", import.meta.url));
 
 /** Config setting entries recorded from the network, so the planner reads real limits. */
-function configEntries(): Array<[string, FakeEntry]> {
+export function configEntries(): Array<[string, FakeEntry]> {
   const fixture = JSON.parse(readFileSync(join(here, "..", "fixtures", "config-testnet.json"), "utf8")) as {
     response: { result: { entries: Array<{ key: string; xdr: string; liveUntilLedgerSeq?: number }> } };
   };
@@ -94,7 +94,7 @@ function readWriteOf(tx: Transaction): xdr.LedgerKey[] {
   return data.resources().footprint().readWrite();
 }
 
-function successSim(keys: xdr.LedgerKey[], fee: number): rpc.Api.SimulateTransactionSuccessResponse {
+export function successSim(keys: xdr.LedgerKey[], fee: number): rpc.Api.SimulateTransactionSuccessResponse {
   const data = new SorobanDataBuilder()
     .setReadWrite(keys)
     .setReadOnly([])

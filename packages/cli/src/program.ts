@@ -3,6 +3,7 @@ import type { Signer } from "@ttl-radar/core";
 import { defaultDeps, type CliDeps } from "./deps.js";
 import { sanitizeOutput } from "./sanitize-output.js";
 import { runPlanCommand } from "./plan-command.js";
+import { runScanCommand } from "./scan-command.js";
 import { EXIT_FAILED, runRestoreCommand } from "./restore-command.js";
 
 /** Parses the arguments, runs one command and returns the exit code. Never throws. */
@@ -17,7 +18,7 @@ export async function runCli(argv: string[], overrides: Partial<CliDeps> = {}): 
   const program = new Command();
   program
     .name("ttl-radar")
-    .description("Plan and run Soroban restores that are too large for one transaction")
+    .description("Scan Soroban contract entries for archival, and plan and run restores that are too large for one transaction")
     .exitOverride()
     .configureOutput({
       writeOut: (text) => deps.stdout(text),
@@ -37,6 +38,20 @@ export async function runCli(argv: string[], overrides: Partial<CliDeps> = {}): 
     .option("--inclusion-fee <stroops>", "inclusion fee of each transaction in stroops")
     .action(async (contractId: string, options) => {
       exitCode = await runPlanCommand(contractId, options, deps);
+    });
+
+  program
+    .command("scan")
+    .description("List a contract's entries by urgency with their TTL. Reads the network, signs nothing.")
+    .argument("<contract-id>", "contract ID (C...)")
+    .requiredOption("--network <name>", "mainnet or testnet")
+    .option("--rpc-url <url>", "Soroban RPC endpoint, default from the network")
+    .option("--keys <file>", 'key file with "persistent", "temporary" and "balances" lists')
+    .option("--keys-url <url>", "an indexer that serves the same key file as JSON (https only)")
+    .option("--from-explorer", "also read persistent data keys from the StellarExpert API")
+    .option("--json <file>", "write the scan as JSON, or - for standard output")
+    .action(async (contractId: string, options) => {
+      exitCode = await runScanCommand(contractId, options, deps);
     });
 
   program
