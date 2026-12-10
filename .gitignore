@@ -9,3 +9,4 @@ coverage/
 examples/test-contract/target/
 out/
 *.pyc
+!evidence/sprint2/*.log
