@@ -11,7 +11,8 @@ function pad(text: string, width: number, right = false): string {
   return right ? text.padStart(width) : text.padEnd(width);
 }
 
-function table(header: string[], rows: string[][]): string[] {
+/** Left aligned first column, right aligned numbers, a rule under the header. */
+export function plainTable(header: string[], rows: string[][]): string[] {
   const widths = header.map((h, i) => Math.max(h.length, ...rows.map((r) => (r[i] ?? "").length)));
   const line = (cells: string[]) => cells.map((c, i) => pad(c, widths[i] ?? 0, i > 0)).join("  ").trimEnd();
   return [line(header), line(widths.map((w) => "-".repeat(w))), ...rows.map(line)];
@@ -35,7 +36,7 @@ export function formatPlanTable(plan: Plan, options: FormatPlanOptions = {}): st
     : `more than the lower bound of ${s.lowerBound}, because the simulation split a batch`;
   out.push(`Transactions: ${s.transactions} (${fewest}). Limit that binds: ${s.bindingLimit}.`, "");
   out.push(
-    ...table(
+    ...plainTable(
       ["Tx", "Entries", "Resource fee (XLM)", "Total fee (XLM)"],
       plan.transactions.map((t) => [
         String(t.index),

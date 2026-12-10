@@ -67,6 +67,11 @@ describe("plan file validation", () => {
     expect(back).toEqual(plan);
   });
 
+  it("RS-08 accepts the footprint entry limit as the binding limit name", () => {
+    const plan = validatePlan(edited((p) => { p.summary.bindingLimit = "footprintEntries"; }));
+    expect(plan.summary.bindingLimit).toBe("footprintEntries");
+  });
+
   it("RS-08 drops unknown fields", () => {
     const back = validatePlan(edited((p) => { p.extra = "x"; p.transactions[0].note = "y"; }));
     expect(back).not.toHaveProperty("extra");

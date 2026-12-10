@@ -1,12 +1,13 @@
 // Executes a plan. Before each transaction it reads the state of the batch
 // keys again, so a second run only pays for entries that are still archived.
 // There is no progress file: the network state is the only record.
-import { Account, rpc, xdr, type Transaction } from "@stellar/stellar-sdk";
+import { Account, xdr } from "@stellar/stellar-sdk";
 import { readEntryStates } from "./entry-state.js";
 import { stroopsToXlm } from "./fees.js";
 import { checkMainnetCeiling, checkPlanInclusionFees, checkPlanNetwork, planCodeKeyGuard } from "./restore-guards.js";
 import { buildRestoreTx, cloneAccount, simulateRestore } from "./restore-tx.js";
 import type { Signer } from "./signer.js";
+import { errorText, submitAndWait } from "./submit-and-wait.js";
 import type { Logger, Plan, RpcLike } from "./types.js";
 
 export type RestoreMode =
@@ -232,61 +233,4 @@ export async function runRestore(input: RunRestoreInput): Promise<RestoreReport>
   report.totalFee = spent.toString();
   report.complete = report.failed === undefined && report.stoppedByFeeCeiling === undefined;
   return report;
-}
-
-function errorText(err: unknown): string {
-  return err instanceof Error && err.message ? err.message : "unknown error";
-}
-
-interface SubmitOutcome {
-  status: "SUCCESS" | "FAILED" | "UNKNOWN" | "REJECTED";
-  hash: string;
-  reason: string;
-  feeCharged?: bigint;
-  ledger?: number;
-}
-
-async function submitAndWait(
-  server: RpcLike,
-  tx: Transaction,
-  input: RunRestoreInput,
-  sleep: (ms: number) => Promise<void>,
-  onHash: (hash: string) => void,
-): Promise<SubmitOutcome> {
-  const hash = tx.hash().toString("hex");
-  // The hash is known before the send, so it is reported even if the send call throws.
-  onHash(hash);
-  const sent = await server.sendTransaction(tx);
-  if (sent.status === "ERROR" || sent.status === "TRY_AGAIN_LATER") {
-    const code = sent.errorResult?.result().switch().name ?? sent.status;
-    return { status: "REJECTED", hash, reason: `the network did not accept the transaction (${code})` };
-  }
-  const deadline = Date.now() + (input.waitTimeoutMs ?? 90_000);
-  while (Date.now() < deadline) {
-    let got: rpc.Api.GetTransactionResponse;
-    try {
-      got = await server.getTransaction(hash);
-    } catch {
-      // A rate limit or a dropped connection must not lose the hash. Ask again until the deadline.
-      await sleep(input.pollIntervalMs ?? 2_000);
-      continue;
-    }
-    if (got.status === rpc.Api.GetTransactionStatus.SUCCESS) {
-      return { status: "SUCCESS", hash, reason: "", feeCharged: feeOf(got), ledger: got.ledger };
-    }
-    if (got.status === rpc.Api.GetTransactionStatus.FAILED) {
-      const code = got.resultXdr.result().switch().name;
-      return { status: "FAILED", hash, reason: `the transaction failed on the network (${code})`, feeCharged: feeOf(got), ledger: got.ledger };
-    }
-    await sleep(input.pollIntervalMs ?? 2_000);
-  }
-  return {
-    status: "UNKNOWN",
-    hash,
-    reason: "no result before the timeout. Run the same command again: it reads the entry state first and does not pay twice",
-  };
-}
-
-function feeOf(got: rpc.Api.GetSuccessfulTransactionResponse | rpc.Api.GetFailedTransactionResponse): bigint {
-  return BigInt(got.resultXdr.feeCharged().toString());
 }

@@ -139,6 +139,42 @@ The exit code is made for cron and CI:
 
 Alerts go out with `--webhook-url <url>` (a JSON POST, https only, http for localhost) and `--telegram` (reads `TTL_RADAR_TELEGRAM_BOT_TOKEN` and `TTL_RADAR_TELEGRAM_CHAT_ID`). With `--state-file <file>`, an alert is sent only when the level or the set of crossed keys changed since the last delivered alert, and one `cleared` alert follows when all is well again. Without `--state-file`, every run that crosses a threshold sends an alert. Levels, the payload, the Telegram setup, a cron line and a GitHub Actions example are in [docs/alerts.md](docs/alerts.md).
 
+### Extend
+
+```
+ttl-radar extend <CONTRACT_ID> --network mainnet --keys keys.json --target-days 90 --dry-run
+```
+
+`extend` raises the TTL of live entries to a target, in the fewest transactions. Give exactly one target:
+
+- `--target-days <d>`: live for `d` days from now.
+- `--target-ledgers <n>`: live for `n` ledgers from now.
+- `--target-date <YYYY-MM-DD>`: live until midnight UTC at the start of that date.
+
+A day is 86,400 seconds and a ledger is 5 seconds, so the target is an estimate in time and exact in ledgers. The target is counted from the ledger each transaction runs in, so the "new live until" ledger in the table is a lower bound: a transaction that runs later lives its entries a little longer. The target must be above 0 and at most `max_entry_ttl - 1` ledgers, which the tool reads from the network. A longer target is refused, and the message gives the ceiling in ledgers and days.
+
+The entries come from the same key sources as `scan` (`--keys`, `--keys-url`, `--from-explorer`). Each transaction holds one extend operation with the entries in its read only footprint, and is simulated for its fee. A batch the simulation rejects for resources is split in two. Any other simulation error stops the plan with its message. The plan leaves out and counts these entries:
+
+| Skipped | Why |
+|---|---|
+| already near the target | Live until the target ledger or within `--skip-within` days below it |
+| archived | Run `restore` first, then `extend` again |
+| expired temporary, missing | Nothing left to extend |
+| token balances | They live in another contract |
+| TTL 0 not confirmed | The RPC gave TTL 0 and a restore simulation could not tell live from archived |
+
+`--skip-within <days>` is a tolerance. An entry that is already live until the target ledger, or within that many days below it, counts as done and is skipped, both when planning and when each transaction is read again before sending. It must be 0 or more and shorter than the target, and when it is not given it is the smaller of one day and a tenth of the target, or 0 for `--target-date`. Because the target is counted from now, a rerun starts at a later ledger and its target is a little further out. Within the window the entries from the first run are still skipped, so a rerun does not pay twice. After more than the window, they are extended again. `--skip-within 0` turns the tolerance off. `--target-date` is exact: the target ledger is fixed by the date, so a rerun asks for the same ledger and the window defaults to 0. Give `--skip-within` to add one.
+
+With `--dry-run` the tool reads the network, simulates, prints the transactions and signs nothing. No secret is needed. The simulation source is `--source <public key>`, or a fixed account that never signs. The table shows the entries, resource fee, total fee, the new live until ledger and its approximate UTC date for each transaction, then the total fee. Add `--json extend-plan.json` to save the plan. The format is in [docs/extend-json.md](docs/extend-json.md).
+
+Without `--dry-run` the tool sends the transactions, with the same safety rules as `restore`:
+
+- Before each transaction it reads its entries again and drops those that are already past the target or no longer live, then simulates again. A second run continues from the state and never pays twice for an entry that is done.
+- `--max-total-fee` (in XLM) stops the run before the fee counted so far plus the maximum fee of the next transaction would pass the limit. On mainnet it is required, and each sent transaction counts at the most it could cost.
+- Before the first signature the tool prints the network, contract, source account, transaction count and planned fee.
+- The signing key is read from `TTL_RADAR_SECRET` or `--secret-file`, and never printed. `--inclusion-fee` and `--tx-timeout` work as in `restore`.
+- Exit code 0 means done, 1 means an error or a failed transaction, and 2 means the run stopped at the fee ceiling.
+
 ### Networks
 
 Mainnet and testnet, with public RPC endpoints by default. Point at your own node with `--rpc-url`.
@@ -160,7 +196,7 @@ TTL Radar reads these from the network every time it runs. They are network sett
 | Stage | Scope | Status |
 |---|---|---|
 | 1 | `plan` and `restore` on mainnet and testnet, with a tested limit engine | done (tag `sprint1`) |
-| 2 | `scan` to list entries by urgency (built), `extend` planned with the same limit engine, `check` with thresholds, alerts by webhook and Telegram, exit code for CI | planned |
+| 2 | `scan` to list entries by urgency, `extend` with a dry run and a fee ceiling on the same limit engine, `check` with thresholds, alerts by webhook and Telegram, and an exit code for CI | done |
 | 3 | `watch` for many contracts from one configuration file, v1.0 on npm, core library as its own package, stellar-cli plugin (`stellar ttl-radar`) | planned |
 
 Not planned: a hosted service, a web dashboard, or anything that holds your keys.

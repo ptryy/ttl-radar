@@ -40,6 +40,15 @@ TTL Radar is a command-line tool with two packages. `packages/core` holds all lo
 | `plan-schema.ts` | `validatePlan(json)` | A plan file is untrusted input |
 | `restorer.ts` | `runRestore(input)` | Step 6. Fee ceiling, resume by state, unsigned export |
 | `signer.ts` | `loadSigner(input)` returns `{ publicKey, sign, redact }` | Reads `TTL_RADAR_SECRET` or `--secret-file`. The secret stays inside the signer and is never logged |
+| `state-archival.ts` | `readStateArchival(rpc)`, `parseStateArchival(entries, ledgerSeq)` | Reads `max_entry_ttl` and the minimum persistent TTL, named through `xdr.ConfigSettingId` |
+| `extend-target.ts` | `resolveTarget(flag, maxEntryTtl, now)`, `ledgersToDays` | Days, ledgers or date to ledgers. Refuses 0 or less and anything above the ceiling |
+| `extend-tx.ts` | `buildExtendTx`, `simulateExtend` | One `ExtendFootprintTTLOp` per transaction. The RPC footprint must be read only, a subset of the requested keys, with an empty read write part |
+| `extend-types.ts` | `ExtendPlan`, `EXTEND_SCHEMA_ID` | The shape of the extend plan JSON |
+| `extend-planner.ts` | `createExtendPlan(input)`, `classifyEntries` | Reads entries with `scanContract`, sorts out the skip lists, packs with `packExtend`, prices each batch. Never signs or sends |
+| `extend-recheck.ts` | `keysStillNeedingExtension` | Reads a batch again before it is sent and keeps the entries that are live and below the target |
+| `extend-runner.ts` | `runExtend(input)` | Fee ceiling, resume by state, sign and send |
+| `extend-format.ts` | `formatExtendPlan`, `extendPlanToJson` | Terminal table and JSON text |
+| `submit-and-wait.ts` | `submitAndWait`, `errorText` | Sends a signed transaction and polls for the result. Shared by `restore` and `extend` |
 | `index.ts` | re-exports | Public API of the core package |
 
 ## Scan flow
@@ -59,6 +68,13 @@ TTL Radar is a command-line tool with two packages. `packages/core` holds all lo
 4. With a channel set, compare the result with the state file. Send only when the level, the crossed keys or a key's level changed, or when everything cleared.
 5. Deliver to the webhook and to Telegram (`packages/cli/src/notifiers.ts`). Each call has a 10 second timeout, refuses redirects and never prints its URL.
 6. Write the state file after every delivery worked, through a temporary file and a rename. Exit 0, 2 or 3 from the level, or 1 when an alert failed and the level alone would have given 0.
+
+## Extend flow
+
+1. Read the state archival settings and resolve the target to ledgers. A target past the ceiling stops here, before any entry is read.
+2. Read every entry with the scan code. Balances, archived, expired, missing and entries already near the target go to the skip lists. The window is `--skip-within`: by default 0 for a date target, else the smaller of one day and a tenth of the target.
+3. Split the rest with `packExtend` and simulate each batch with `extendTo` set to the target. A batch rejected for resources is split in two.
+4. With `--dry-run`, print and stop. Otherwise, before each transaction, read its keys again, drop the ones that are done, simulate again, check the fee ceiling, sign, send and wait.
 
 ## Design choices
 

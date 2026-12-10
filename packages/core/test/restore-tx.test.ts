@@ -3,7 +3,9 @@ import {
   Address,
   Keypair,
   Networks,
+  Operation,
   SorobanDataBuilder,
+  TransactionBuilder,
   rpc,
   xdr,
 } from "@stellar/stellar-sdk";
@@ -125,6 +127,19 @@ describe("restore transaction", () => {
       const got = await simulateRestore({ simulateTransaction: async () => sim }, tx, keys);
       expect(got).toMatchObject({ ok: false, error: expect.stringMatching(/not requested/) });
     }
+  });
+
+  it("rejects an answer whose assembled fee is not the inclusion fee plus the resource fee", async () => {
+    const keys = [key(1)];
+    // The transaction already carries a resource fee of its own, which the assembly takes out of the inclusion fee.
+    const own = new SorobanDataBuilder().setReadWrite(keys).setResourceFee(60n).build();
+    const tx = new TransactionBuilder(source(), { fee: "100", networkPassphrase: Networks.TESTNET })
+      .addOperation(Operation.restoreFootprint({}))
+      .setSorobanData(own)
+      .setTimeout(300)
+      .build();
+    const got = await simulateRestore({ simulateTransaction: async () => successSim(keys, "5844") }, tx, keys);
+    expect(got).toMatchObject({ ok: false, error: expect.stringMatching(/not the inclusion fee plus/) });
   });
 
   it("rejects a simulated fee that does not fit the 32-bit fee field", async () => {

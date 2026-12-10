@@ -38,15 +38,20 @@ export type RestoreSimulation =
 const DEFAULT_TIMEOUT_SECONDS = 300;
 const STROOPS = /^[1-9][0-9]{0,9}$/;
 // The transaction fee field is a 32-bit unsigned number.
-const MAX_TX_FEE = 4_294_967_295n;
+export const MAX_TX_FEE = 4_294_967_295n;
+
+/** Throws unless the inclusion fee is a positive whole number of stroops that fits the fee field. */
+export function checkInclusionFee(fee: string): void {
+  if (!STROOPS.test(fee) || BigInt(fee) > MAX_TX_FEE) {
+    throw new Error(`inclusion fee must be a positive whole number of stroops, got "${fee}"`);
+  }
+}
 
 export function buildRestoreTx(input: BuildRestoreTxInput): Transaction {
   if (input.keys.length === 0) {
     throw new Error("a restore transaction needs at least one key");
   }
-  if (!STROOPS.test(input.inclusionFee) || BigInt(input.inclusionFee) > MAX_TX_FEE) {
-    throw new Error(`inclusion fee must be a positive whole number of stroops, got "${input.inclusionFee}"`);
-  }
+  checkInclusionFee(input.inclusionFee);
   const sorobanData = new SorobanDataBuilder().setReadWrite(input.keys).build();
   return new TransactionBuilder(input.source, {
     fee: input.inclusionFee,
@@ -65,7 +70,7 @@ export function cloneAccount(account: Account): Account {
 
 // Simulation errors that come from a network limit. Used only to label the
 // error, the planner splits any batch whose simulation fails.
-const RESOURCE_ERROR = /limit|exceed|too (large|big|many)|resource|budget/i;
+export const RESOURCE_ERROR = /limit|exceed|too (large|big|many)|resource|budget/i;
 
 /**
  * Simulates a restore. The RPC is not trusted: its footprint must be a subset
@@ -96,12 +101,16 @@ export async function simulateRestore(
   if (footprint.readOnly().length > 0 || footprintKeys.some((k) => !asked.has(k))) {
     return { ok: false, error: "the RPC returned a footprint with keys that were not requested", resourceLimit: false };
   }
-  // The assembled fee is built from transactionData, so the reported fee comes from there too.
+  // assembleTransaction adds the resource fee from transactionData and ignores minResourceFee (checked in
+  // stellar-sdk 16.4.1). The check after assembling keeps the reported fee equal to the fee that is sent.
   const resourceFee = data.resourceFee().toBigInt();
   if (resourceFee < 0n || resourceFee + BigInt(tx.fee) > MAX_TX_FEE) {
     return { ok: false, error: `the simulated fee ${resourceFee} does not fit in one transaction`, resourceLimit: false };
   }
   const assembled = rpc.assembleTransaction(tx, sim).build();
+  if (BigInt(assembled.fee) !== BigInt(tx.fee) + resourceFee) {
+    return { ok: false, error: "the assembled transaction fee is not the inclusion fee plus the simulated resource fee", resourceLimit: false };
+  }
   return {
     ok: true,
     resourceFee: resourceFee.toString(),

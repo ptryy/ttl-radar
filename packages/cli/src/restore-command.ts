@@ -83,7 +83,7 @@ export async function runRestoreCommand(
 const MIN_TIMEOUT_SECONDS = 30;
 const MAX_TIMEOUT_SECONDS = 7 * 24 * 3600;
 
-function parseTimeout(text: string | undefined): number | undefined {
+export function parseTimeout(text: string | undefined): number | undefined {
   if (text === undefined) return undefined;
   const n = /^[0-9]{1,7}$/.test(text) ? Number(text) : Number.NaN;
   if (!(n >= MIN_TIMEOUT_SECONDS && n <= MAX_TIMEOUT_SECONDS)) {

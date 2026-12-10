@@ -19,7 +19,7 @@ const PASSPHRASES: Record<NetworkName, string> = {
   testnet: Networks.TESTNET,
 };
 const KEY_SOURCES = ["key-file", "stellar-expert", "contract-only"] as const;
-const BINDING = ["entries", "writeBytes", "readBytes", "txSize"] as const;
+const BINDING = ["entries", "footprintEntries", "writeBytes", "readBytes", "txSize"] as const;
 const LIMIT_FIELDS: Array<keyof NetworkLimits> = [
   "txMaxDiskReadEntries",
   "txMaxDiskReadBytes",

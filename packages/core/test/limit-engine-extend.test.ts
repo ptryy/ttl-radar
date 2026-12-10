@@ -44,6 +44,15 @@ describe("limit engine, extend mode", () => {
     expectFits(result, BASE, input);
   });
 
+  it("EX-01b the footprint limit is the line between one and two batches: 400 items fit, 401 do not", () => {
+    const at = packExtend(items(400, 300), BASE);
+    expect(at.batches).toHaveLength(1);
+    expect(at).toMatchObject({ lowerBound: 1, provenMinimal: true });
+    const over = packExtend(items(401, 300), BASE);
+    expect(over.batches.map((b) => b.items.length).sort((a, b) => b - a)).toEqual([400, 1]);
+    expect(over).toMatchObject({ lowerBound: 2, provenMinimal: true, bindingLimit: "footprintEntries" });
+  });
+
   it("EX-02 live entries are not limited by the disk read or write limits", () => {
     const input = items(400, 5000);
     // 400 entries of 5000 bytes would break every restore limit and still fit in one extension.

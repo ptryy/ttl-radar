@@ -5,6 +5,7 @@ import { sanitizeOutput } from "./sanitize-output.js";
 import { runPlanCommand } from "./plan-command.js";
 import { runCheckCommand } from "./check-command.js";
 import { runScanCommand } from "./scan-command.js";
+import { runExtendCommand } from "./extend-command.js";
 import { EXIT_FAILED, runRestoreCommand } from "./restore-command.js";
 
 /** Parses the arguments, runs one command and returns the exit code. Never throws. */
@@ -92,6 +93,32 @@ export async function runCli(argv: string[], overrides: Partial<CliDeps> = {}): 
     .option("--tx-timeout <seconds>", "seconds each transaction stays valid, default 300 (3600 with --unsigned)")
     .action(async (planFile: string, options) => {
       exitCode = await runRestoreCommand(planFile, options, deps, (signer: Signer) => {
+        redact = (text) => signer.redact(text);
+      });
+    });
+
+  program
+    .command("extend")
+    .description("Raise the TTL of live entries to a target, in the fewest transactions. Use --dry-run to only plan.")
+    .argument("<contract-id>", "contract ID (C...)")
+    .requiredOption("--network <name>", "mainnet or testnet")
+    .option("--target-days <days>", "live for this many days from now")
+    .option("--target-ledgers <ledgers>", "live for this many ledgers from now")
+    .option("--target-date <YYYY-MM-DD>", "live until midnight UTC at the start of this date")
+    .option("--skip-within <days>", "an entry live until within this many days of the target counts as done. Default 0 for --target-date, else the smaller of 1 day and 10% of the target")
+    .option("--rpc-url <url>", "Soroban RPC endpoint, default from the network")
+    .option("--keys <file>", 'key file with "persistent", "temporary" and "balances" lists')
+    .option("--keys-url <url>", "an indexer that serves the same key file as JSON (https only)")
+    .option("--from-explorer", "also read persistent data keys from the StellarExpert API")
+    .option("--dry-run", "plan and price the transactions, sign and send nothing, no secret needed")
+    .option("--source <public-key>", "source account of the simulations (with --dry-run)")
+    .option("--max-total-fee <xlm>", "stop before the total fee would pass this amount, in XLM. Required to send on mainnet")
+    .option("--secret-file <file>", "file with the signing key, otherwise TTL_RADAR_SECRET is used")
+    .option("--inclusion-fee <stroops>", "inclusion fee of each transaction in stroops")
+    .option("--tx-timeout <seconds>", "seconds each transaction stays valid, default 300")
+    .option("--json <file>", "write the plan as JSON")
+    .action(async (contractId: string, options) => {
+      exitCode = await runExtendCommand(contractId, options, deps, (signer: Signer) => {
         redact = (text) => signer.redact(text);
       });
     });
