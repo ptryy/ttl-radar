@@ -1,0 +1,12 @@
+Contract CBM57KNFJGVXBCZWBZZRDAOBZVSCOTSEWWQ4RIIAM2GCX3LHCVMFWCHI on mainnet, ledger 65925835. Key source: key-file.
+Entries: 4. Live: 4. Archived: 0. Expired: 0. Missing: 0. TTL unknown: 0.
+
+State  Kind      Durability  TTL (ledgers)  TTL (days)  Key                    Contract
+-----  --------  ----------  -------------  ----------  ---------------------  -----------
+live   code      persistent        1309183        75.8  AAAABx...LU+tWkEncPc+  CBM5...WCHI
+live   data      persistent        1567015        90.7  AAAAEA...TMnXX73jUTTP  CBM5...WCHI
+live   data      persistent        1567015        90.7  AAAAEA...Zowr7WcVWFs=  CBM5...WCHI
+live   instance  persistent        1567015        90.7  AAAAFA==               CBM5...WCHI
+
+Days are estimated at 5 seconds per ledger. Nothing was signed or sent.
+Scan written to evidence/sprint2/scan/cbm57k-mainnet.json

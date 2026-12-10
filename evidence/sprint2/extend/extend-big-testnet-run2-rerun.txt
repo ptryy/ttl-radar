@@ -1,0 +1,6 @@
+Contract CCUKXV2E63U3LVREZWELPLT5QKBCYFCYOT4OAREFIA4RTJ66UUU7FOPF on testnet, ledger 6179393
+Target: live until ledger 6697793, about 2027-01-09 UTC (518400 ledgers from now). Entries checked: 602. To extend: 0.
+Entries live until ledger 6680513 or later count as done (within 1 days of the target).
+Skipped: 602 already near the target.
+
+Nothing to extend. No transaction is needed.

@@ -1,0 +1,74 @@
+name: ttl-check
+
+# Manual only. There is no schedule, so a copy of this repository never runs it on its own.
+on:
+  workflow_dispatch:
+    inputs:
+      contract_id:
+        description: Contract ID to check
+        required: true
+        default: CBTY5LMGV77MIZXFWPYVJCTXESPHCGP2TG5AB6GHAF3MYHCUKXCX6PLA
+      network:
+        description: Network
+        required: true
+        type: choice
+        default: testnet
+        options:
+          - testnet
+          - mainnet
+      keys_file:
+        description: Key file path, relative to the repository root
+        required: true
+        default: evidence/sprint2/keys/check-soon.keys.json
+      warn_days:
+        description: Warn at this many days left or fewer
+        required: true
+        default: "10"
+      critical_days:
+        description: Critical at this many days left or fewer
+        required: true
+        default: "3"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm compile
+      - name: Check
+        env:
+          CONTRACT_ID: ${{ inputs.contract_id }}
+          NETWORK: ${{ inputs.network }}
+          KEYS_FILE: ${{ inputs.keys_file }}
+          WARN_DAYS: ${{ inputs.warn_days }}
+          CRITICAL_DAYS: ${{ inputs.critical_days }}
+          TTL_RADAR_TELEGRAM_BOT_TOKEN: ${{ secrets.TTL_RADAR_TELEGRAM_BOT_TOKEN }}
+          TTL_RADAR_TELEGRAM_CHAT_ID: ${{ secrets.TTL_RADAR_TELEGRAM_CHAT_ID }}
+        run: |
+          args=(check "$CONTRACT_ID" --network "$NETWORK" --keys "$KEYS_FILE" --warn-days "$WARN_DAYS" --critical-days "$CRITICAL_DAYS")
+          if [ -n "$TTL_RADAR_TELEGRAM_BOT_TOKEN" ] && [ -n "$TTL_RADAR_TELEGRAM_CHAT_ID" ]
+          then
+            args+=(--telegram)
+            echo "Telegram alert is on."
+          else
+            echo "Telegram secrets are not set, no Telegram alert."
+          fi
+          code=0
+          node packages/cli/lib/index.js "${args[@]}" || code=$?
+          if [ "$code" -ge 2 ]
+          then
+            echo "::error::TTL threshold crossed, exit code $code"
+          elif [ "$code" -ne 0 ]
+          then
+            echo "::error::check could not run or an alert was not delivered, exit code $code"
+          fi
+          exit "$code"

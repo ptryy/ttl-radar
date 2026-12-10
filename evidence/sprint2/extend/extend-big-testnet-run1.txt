@@ -1,0 +1,20 @@
+Contract CCUKXV2E63U3LVREZWELPLT5QKBCYFCYOT4OAREFIA4RTJ66UUU7FOPF on testnet, ledger 6179388
+Target: live until ledger 6697788, about 2027-01-09 UTC (518400 ledgers from now). Entries checked: 602. To extend: 601.
+Entries live until ledger 6680508 or later count as done (within 1 days of the target).
+Skipped: 1 already near the target.
+Transactions: 2 (the fewest possible). Limit that binds: footprintEntries.
+
+Tx  Entries  Resource fee (XLM)  Total fee (XLM)  New live until, at least (ledger)       About (UTC)
+--  -------  ------------------  ---------------  ---------------------------------  ----------------
+1       400          10.5873842       10.5873942                            6697788  2027-01-09 16:36
+2       201           4.8422719        4.8422819                            6697788  2027-01-09 16:36
+
+Total fee: 15.4296761 XLM.
+Signing for CCUKXV2E63U3LVREZWELPLT5QKBCYFCYOT4OAREFIA4RTJ66UUU7FOPF on testnet from account GBHBJH4MG6GPNVPZLB5AOLTDWGDOI3H7GDATDIMMCAWH3VXTLTR26MHQ: 2 transactions, planned fee 15.4296761 XLM, ceiling 20.0000000 XLM
+transaction 1: sending, hash edbd440540ef3a4163e390994eec767d5fe0aa328da1d765c8b717c7e5b95bba, waiting for the result
+transaction 1: 400 entries extended, edbd440540ef3a4163e390994eec767d5fe0aa328da1d765c8b717c7e5b95bba
+transaction 2: sending, hash 86045baf93602a5ccdbbbf851ca6a818e0dcdba9d7803f0dd0743bb804a8fd94, waiting for the result
+transaction 2: 201 entries extended, 86045baf93602a5ccdbbbf851ca6a818e0dcdba9d7803f0dd0743bb804a8fd94
+Tx 1: 400 entries extended, fee 9.2064237 XLM, hash edbd440540ef3a4163e390994eec767d5fe0aa328da1d765c8b717c7e5b95bba
+Tx 2: 201 entries extended, fee 4.2105115 XLM, hash 86045baf93602a5ccdbbbf851ca6a818e0dcdba9d7803f0dd0743bb804a8fd94
+Done: 2 of 2 transactions sent, fee charged 13.4169352 XLM.

@@ -1,0 +1,62 @@
+{
+  "schema": "ttl-radar/scan",
+  "version": 1,
+  "network": "mainnet",
+  "contractId": "CBM57KNFJGVXBCZWBZZRDAOBZVSCOTSEWWQ4RIIAM2GCX3LHCVMFWCHI",
+  "latestLedger": 65925835,
+  "scannedAt": "2026-12-10T16:34:02.898Z",
+  "ledgerSeconds": 5,
+  "keySources": [
+    "key-file"
+  ],
+  "summary": {
+    "entries": 4,
+    "live": 4,
+    "archived": 0,
+    "expired": 0,
+    "missing": 0,
+    "ttlUnknown": 0
+  },
+  "entries": [
+    {
+      "kind": "code",
+      "durability": "persistent",
+      "state": "live",
+      "liveUntilLedgerSeq": 67235018,
+      "ttlLedgers": 1309183,
+      "ttlDays": 75.8,
+      "key": "AAAABxgFFFaBa2bxLnc6Vvd8V5T6wbH7erbiLU+tWkEncPc+",
+      "contract": "CBM57KNFJGVXBCZWBZZRDAOBZVSCOTSEWWQ4RIIAM2GCX3LHCVMFWCHI"
+    },
+    {
+      "kind": "data",
+      "durability": "persistent",
+      "state": "live",
+      "liveUntilLedgerSeq": 67492850,
+      "ttlLedgers": 1567015,
+      "ttlDays": 90.7,
+      "key": "AAAABgAAAAFZ36mlSatwizYOcxGBwc1kJ05EtaHIoQBmjCvtZxVYWwAAABAAAAABAAAAAgAAAA8AAAAHQmFsYW5jZQAAAAASAAAAAAAAAACekrcgBHG86Az8a3Hka3uIGfIHnC5XFUzJ11+941E0zwAAAAE=",
+      "contract": "CBM57KNFJGVXBCZWBZZRDAOBZVSCOTSEWWQ4RIIAM2GCX3LHCVMFWCHI"
+    },
+    {
+      "kind": "data",
+      "durability": "persistent",
+      "state": "live",
+      "liveUntilLedgerSeq": 67492850,
+      "ttlLedgers": 1567015,
+      "ttlDays": 90.7,
+      "key": "AAAABgAAAAFZ36mlSatwizYOcxGBwc1kJ05EtaHIoQBmjCvtZxVYWwAAABAAAAABAAAAAgAAAA8AAAAHQmFsYW5jZQAAAAASAAAAAVnfqaVJq3CLNg5zEYHBzWQnTkS1ocihAGaMK+1nFVhbAAAAAQ==",
+      "contract": "CBM57KNFJGVXBCZWBZZRDAOBZVSCOTSEWWQ4RIIAM2GCX3LHCVMFWCHI"
+    },
+    {
+      "kind": "instance",
+      "durability": "persistent",
+      "state": "live",
+      "liveUntilLedgerSeq": 67492850,
+      "ttlLedgers": 1567015,
+      "ttlDays": 90.7,
+      "key": "AAAABgAAAAFZ36mlSatwizYOcxGBwc1kJ05EtaHIoQBmjCvtZxVYWwAAABQAAAAB",
+      "contract": "CBM57KNFJGVXBCZWBZZRDAOBZVSCOTSEWWQ4RIIAM2GCX3LHCVMFWCHI"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+Contract CBTY5LMGV77MIZXFWPYVJCTXESPHCGP2TG5AB6GHAF3MYHCUKXCX6PLA on testnet, ledger 6179358. Key source: key-file.
+Entries: 42. Live: 42. Archived: 0. Expired: 0. Missing: 0. TTL unknown: 0.
+
+State  Kind      Durability  TTL (ledgers)  TTL (days)  Key                    Contract
+-----  --------  ----------  -------------  ----------  ---------------------  -----------
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAAAA=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAAAE=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAAAI=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAAAM=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAAAQ=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAAAU=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAAAY=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAAAc=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAAAg=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAAAk=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAAAo=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAAAs=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAAAw=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAAA0=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAAA4=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAAA8=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAABA=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAABE=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAABI=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAABM=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAABQ=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAABU=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAABY=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAABc=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAABg=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAABk=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAABo=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAABs=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAABw=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAAB0=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAAB4=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAAB8=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAACA=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAACE=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAACI=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAACM=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAACQ=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAACU=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAACY=  CBTY...6PLA
+live   data      persistent         120510         7.0  AAAAEA...AAAAAwAAACc=  CBTY...6PLA
+live   instance  persistent        1036352        60.0  AAAAFA==               CBTY...6PLA
+live   code      persistent        1036353        60.0  AAAABz...T/p3dLnz5JU6  CBTY...6PLA
+
+Days are estimated at 5 seconds per ledger. Nothing was signed or sent.
+Scan written to evidence/sprint2/scan/check-soon-testnet.json
