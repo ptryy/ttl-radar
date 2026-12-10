@@ -3,6 +3,7 @@ import type { Signer } from "@ttl-radar/core";
 import { defaultDeps, type CliDeps } from "./deps.js";
 import { sanitizeOutput } from "./sanitize-output.js";
 import { runPlanCommand } from "./plan-command.js";
+import { runCheckCommand } from "./check-command.js";
 import { runScanCommand } from "./scan-command.js";
 import { EXIT_FAILED, runRestoreCommand } from "./restore-command.js";
 
@@ -52,6 +53,28 @@ export async function runCli(argv: string[], overrides: Partial<CliDeps> = {}): 
     .option("--json <file>", "write the scan as JSON, or - for standard output")
     .action(async (contractId: string, options) => {
       exitCode = await runScanCommand(contractId, options, deps);
+    });
+
+  program
+    .command("check")
+    .description("Check a contract's TTLs against thresholds and alert by webhook or Telegram. Exit 2 for warn, 3 for critical. Signs nothing.")
+    .argument("<contract-id>", "contract ID (C...)")
+    .requiredOption("--network <name>", "mainnet or testnet")
+    .option("--rpc-url <url>", "Soroban RPC endpoint, default from the network")
+    .option("--keys <file>", 'key file with "persistent", "temporary" and "balances" lists')
+    .option("--keys-url <url>", "an indexer that serves the same key file as JSON (https only)")
+    .option("--from-explorer", "also read persistent data keys from the StellarExpert API")
+    .option("--warn-days <days>", "warn when an entry has this many days left or fewer", "30")
+    .option("--critical-days <days>", "critical when an entry has this many days left or fewer", "7")
+    .option("--webhook-url <url>", "POST the alert as JSON to this address (https only)")
+    .option("--telegram", "send the alert to Telegram, from TTL_RADAR_TELEGRAM_BOT_TOKEN and TTL_RADAR_TELEGRAM_CHAT_ID")
+    .option("--state-file <file>", "remember the last alert here, so the same alert is not sent twice")
+    .option("--fail-on <level>", "lowest level that gives a non-zero exit code: warn or critical", "warn")
+    .option("--json <file>", "write the check as JSON, or - for standard output")
+    .action(async (contractId: string, options) => {
+      exitCode = await runCheckCommand(contractId, options, deps, (fn) => {
+        redact = fn;
+      });
     });
 
   program

@@ -25,7 +25,7 @@ export interface ScanOptions {
 }
 
 /** Reads every key source the user asked for and merges them without duplicates. */
-async function collectKeys(
+export async function collectKeys(
   contractId: string,
   network: NetworkName,
   options: ScanOptions,

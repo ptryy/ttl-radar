@@ -29,6 +29,10 @@ TTL Radar is a command-line tool with two packages. `packages/core` holds all lo
 | `scan-types.ts` | `ScanResult`, `ScanEntry`, `LEDGER_SECONDS` and the state lists | The shape of the scan JSON |
 | `scan-schema.ts` | `validateScan(json)` | A scan file is untrusted input. Matches `docs/scan-schema.json` |
 | `scan-format.ts` | `formatScanTable`, `scanToJson` | Terminal table with a summary line, and the JSON text |
+| `check-levels.ts` | `evaluateCheck(scan, thresholds)`, `entryLevel`, `validateThresholds`, `exitCodeFor` | Pure. Turns a scan into levels and the exit code. Equal to a threshold counts as crossed |
+| `check-format.ts` | `formatCheckTable`, `checkToJson` | Terminal table of the crossed entries and the JSON text of `check --json` |
+| `alert-payload.ts` | `buildAlertPayload`, `formatAlertText` | The webhook JSON and the Telegram text, built from one payload |
+| `alert-state.ts` | `decideAlert(previous, result)`, `parseAlertState`, `stateFromResult` | The repeat-alert hold. A state file is untrusted input, a corrupt or foreign one counts as empty |
 | `entry-state.ts` | `readEntryStates(rpc, keys)`, `readInstance(rpc, contractId)` | Pages the keys, rejects keys the RPC did not get asked for |
 | `explorer-source.ts` | `fetchExplorerKeys(contractId, network, options?)` | Untrusted input: decodes every row, keeps persistent keys of this contract only, caps the row count |
 | `restore-tx.ts` | `buildRestoreTx`, `simulateRestore` | One `RestoreFootprintOp` per transaction. The RPC footprint must be a subset of the requested keys |
@@ -46,6 +50,15 @@ TTL Radar is a command-line tool with two packages. `packages/core` holds all lo
 4. Judge each row: live, archived (persistent below the latest ledger), expired (temporary below it), missing, or ttl-unknown.
 5. For persistent entries that came back with TTL 0, simulate a restore to tell archived from live. If the simulation fails, the state stays ttl-unknown.
 6. Sort by urgency and write the table and the optional JSON.
+
+## Check flow
+
+1. Validate the options and read the Telegram settings before any network call. The bot token is registered for redaction first.
+2. Run the scan flow above.
+3. Give every entry a level and the contract the worst level.
+4. With a channel set, compare the result with the state file. Send only when the level, the crossed keys or a key's level changed, or when everything cleared.
+5. Deliver to the webhook and to Telegram (`packages/cli/src/notifiers.ts`). Each call has a 10 second timeout, refuses redirects and never prints its URL.
+6. Write the state file after every delivery worked, through a temporary file and a rename. Exit 0, 2 or 3 from the level, or 1 when an alert failed and the level alone would have given 0.
 
 ## Design choices
 

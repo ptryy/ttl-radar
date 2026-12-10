@@ -118,6 +118,27 @@ ttl-radar restore plan.json --max-total-fee 5
 - `--unsigned --source <public key> --out unsigned.json` writes each transaction as XDR for an external signer instead of sending it. Each entry has its order, sequence number and expiry time. Sign and submit them in order and wait for each to succeed. They stay valid for an hour unless you set `--tx-timeout <seconds>`.
 - Exit code 0 means done, 1 means an error or a failed transaction, and 2 means the run stopped at the fee ceiling. After 1, run the same command again to continue. After 2, run it again with a `--max-total-fee` that covers the transactions left, because each run gets a new budget.
 
+### Check
+
+```
+ttl-radar check <CONTRACT_ID> --network mainnet --keys keys.json --warn-days 30 --critical-days 7
+```
+
+`check` runs the same read as `scan` and judges each entry against two thresholds. An entry is `critical` when it has `--critical-days` days left or fewer (default 7), or when it is archived, expired or missing. It is `warn` at `--warn-days` or fewer (default 30). An entry whose TTL could not be read is reported as unknown and never counts as crossed. A value equal to a threshold counts as crossed. It takes the same key sources as `scan`, prints the crossed entries and a summary, and signs and sends nothing.
+
+The exit code is made for cron and CI:
+
+| Code | Meaning |
+|---|---|
+| 0 | Nothing crossed a threshold |
+| 1 | The tool failed, or an alert could not be delivered when nothing else would have failed the run |
+| 2 | A warn threshold is crossed |
+| 3 | A critical threshold is crossed |
+
+`--fail-on critical` makes a warn exit 0. `--json <file>` writes the result, `--json -` prints only the JSON.
+
+Alerts go out with `--webhook-url <url>` (a JSON POST, https only, http for localhost) and `--telegram` (reads `TTL_RADAR_TELEGRAM_BOT_TOKEN` and `TTL_RADAR_TELEGRAM_CHAT_ID`). With `--state-file <file>`, an alert is sent only when the level or the set of crossed keys changed since the last delivered alert, and one `cleared` alert follows when all is well again. Without `--state-file`, every run that crosses a threshold sends an alert. Levels, the payload, the Telegram setup, a cron line and a GitHub Actions example are in [docs/alerts.md](docs/alerts.md).
+
 ### Networks
 
 Mainnet and testnet, with public RPC endpoints by default. Point at your own node with `--rpc-url`.

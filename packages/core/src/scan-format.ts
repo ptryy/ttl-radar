@@ -12,7 +12,7 @@ function ellipsis(text: string): string {
  * first bytes are the contract, so the ends of the full key look the same for every entry. The data
  * key itself (the ScVal) is what tells entries apart, so that part is shortened. The JSON has the full key.
  */
-function shortKey(key: string): string {
+export function shortKey(key: string): string {
   try {
     const ledgerKey = keyFromBase64(key);
     if (ledgerKey.switch().value === xdr.LedgerEntryType.contractData().value) {
@@ -24,11 +24,11 @@ function shortKey(key: string): string {
   return ellipsis(key);
 }
 
-function shortContract(id: string): string {
+export function shortContract(id: string): string {
   return `${id.slice(0, 4)}...${id.slice(-4)}`;
 }
 
-function table(header: string[], rows: string[][], rightFrom: number, rightTo: number): string[] {
+export function renderTable(header: string[], rows: string[][], rightFrom: number, rightTo: number): string[] {
   const widths = header.map((h, i) => Math.max(h.length, ...rows.map((r) => (r[i] ?? "").length)));
   const line = (cells: string[]) =>
     cells
@@ -63,7 +63,7 @@ export function formatScanTable(scan: ScanResult): string {
     `Contract ${scan.contractId} on ${scan.network}, ledger ${scan.latestLedger}. Key source: ${scan.keySources.join(", ")}.`,
     `Entries: ${s.entries}. Live: ${s.live}. Archived: ${s.archived}. Expired: ${s.expired}. Missing: ${s.missing}. TTL unknown: ${s.ttlUnknown}.`,
     "",
-    ...table(["State", "Kind", "Durability", "TTL (ledgers)", "TTL (days)", "Key", "Contract"], rows, 3, 4),
+    ...renderTable(["State", "Kind", "Durability", "TTL (ledgers)", "TTL (days)", "Key", "Contract"], rows, 3, 4),
   ];
   if (notes.length > 0) out.push("", ...notes.map((n, i) => `[${i + 1}] ${n}`));
   out.push("", `Days are estimated at ${scan.ledgerSeconds} seconds per ledger. Nothing was signed or sent.`);
