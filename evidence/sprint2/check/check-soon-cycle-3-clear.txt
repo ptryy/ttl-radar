@@ -1,0 +1,5 @@
+Contract CBTY5LMGV77MIZXFWPYVJCTXESPHCGP2TG5AB6GHAF3MYHCUKXCX6PLA on testnet, ledger 6264020. Warn at 10 days or less, critical at 3 days or less.
+Level: ok. Entries: 42. Critical: 0. Warn: 0. OK: 42. TTL unknown: 0.
+
+No entry crossed a threshold.
+Cleared alert sent.

@@ -94,3 +94,15 @@ To be filled after the manual workflow `ttl-check` (`.github/workflows/ttl-check
 - The alert, extend and clear cycle on check-soon. Its data entries reach the critical threshold of 3 days from about 14 December 2026, then an alert, an extend and a cleared alert are recorded.
 - A Telegram alert screenshot from a real bot and chat.
 - A mainnet extension.
+
+### Alert, extend and clear cycle on check-soon (15 December 2026)
+
+The 40 data entries of check-soon reached 2.1 days, under the critical threshold of 3 days. One `check`, one `extend` and a second `check` closed the cycle on testnet.
+
+| Step | Ledger | Result | Evidence |
+|---|---|---|---|
+| 1. check | 6264019 | critical, 40 entries at 2.1 days, alert sent, exit 3 | [output](check/check-soon-cycle-1-alert.txt), [exit code](check/check-soon-cycle-1-alert.exit) |
+| 2. extend, target 30 days | | 1 transaction, 40 entries, fee 0.8883075 XLM, tx `2413736561dcd5a002919022724a4c7acc92e260edc04ac5ff70aa9c25516f66` | [output](extend/check-soon-cycle-2-extend.txt) |
+| 3. check | 6264020 | ok, 42 of 42 entries, cleared alert sent, exit 0 | [output](check/check-soon-cycle-3-clear.txt), [exit code](check/check-soon-cycle-3-clear.exit) |
+
+The webhook received two payloads, one critical alert and one cleared alert: [payloads](check/check-soon-cycle-webhook.jsonl).

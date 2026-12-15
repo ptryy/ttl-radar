@@ -1,0 +1,46 @@
+Contract CBTY5LMGV77MIZXFWPYVJCTXESPHCGP2TG5AB6GHAF3MYHCUKXCX6PLA on testnet, ledger 6264019. Warn at 10 days or less, critical at 3 days or less.
+Level: critical. Entries: 42. Critical: 40. Warn: 0. OK: 2. TTL unknown: 0.
+
+Level     State  Kind  Key                    Days left  Live until ledger
+--------  -----  ----  ---------------------  ---------  -----------------
+critical  live   data  AAAAEA...AAAAAwAAAAA=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAAAE=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAAAI=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAAAM=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAAAQ=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAAAU=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAAAY=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAAAc=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAAAg=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAAAk=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAAAo=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAAAs=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAAAw=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAAA0=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAAA4=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAAA8=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAABA=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAABE=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAABI=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAABM=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAABQ=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAABU=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAABY=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAABc=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAABg=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAABk=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAABo=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAABs=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAABw=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAAB0=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAAB4=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAAB8=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAACA=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAACE=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAACI=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAACM=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAACQ=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAACU=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAACY=        2.1            6299868
+critical  live   data  AAAAEA...AAAAAwAAACc=        2.1            6299868
+Alert sent.

@@ -1,0 +1,16 @@
+Contract CBTY5LMGV77MIZXFWPYVJCTXESPHCGP2TG5AB6GHAF3MYHCUKXCX6PLA on testnet, ledger 6264019
+Target: live until ledger 6782419, about 2027-01-14 UTC (518400 ledgers from now). Entries checked: 42. To extend: 40.
+Entries live until ledger 6765139 or later count as done (within 1 days of the target).
+Skipped: 2 already near the target.
+Transactions: 1 (the fewest possible). Limit that binds: footprintEntries.
+
+Tx  Entries  Resource fee (XLM)  Total fee (XLM)  New live until, at least (ledger)       About (UTC)
+--  -------  ------------------  ---------------  ---------------------------------  ----------------
+1        40           1.0219028        1.0219128                            6782419  2027-01-14 14:09
+
+Total fee: 1.0219128 XLM.
+Signing for CBTY5LMGV77MIZXFWPYVJCTXESPHCGP2TG5AB6GHAF3MYHCUKXCX6PLA on testnet from account GBHBJH4MG6GPNVPZLB5AOLTDWGDOI3H7GDATDIMMCAWH3VXTLTR26MHQ: 1 transactions, planned fee 1.0219128 XLM, ceiling 20.0000000 XLM
+transaction 1: sending, hash 2413736561dcd5a002919022724a4c7acc92e260edc04ac5ff70aa9c25516f66, waiting for the result
+transaction 1: 40 entries extended, 2413736561dcd5a002919022724a4c7acc92e260edc04ac5ff70aa9c25516f66
+Tx 1: 40 entries extended, fee 0.8883075 XLM, hash 2413736561dcd5a002919022724a4c7acc92e260edc04ac5ff70aa9c25516f66
+Done: 1 of 1 transactions sent, fee charged 0.8883075 XLM.
