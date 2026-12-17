@@ -1,0 +1,10 @@
+No key source given: only the instance and the contract code are checked. Add --keys, --keys-url or --from-explorer for data entries.
+Contract CDXINK2T3P46M4LWK35FVIXXHJ2XHAS4FOVCGVPJ63YV5OVTM24IY5BI on mainnet, ledger 66027679. Key source: contract-only.
+Entries: 2. Live: 2. Archived: 0. Expired: 0. Missing: 0. TTL unknown: 0.
+
+State  Kind      Durability  TTL (ledgers)  TTL (days)  Key                    Contract
+-----  --------  ----------  -------------  ----------  ---------------------  -----------
+live   instance  persistent         713066        41.3  AAAAFA==               CDXI...Y5BI
+live   code      persistent        1492704        86.4  AAAABw...P9n0StkBiUmE  CDXI...Y5BI
+
+Days are estimated at 5 seconds per ledger. Nothing was signed or sent.

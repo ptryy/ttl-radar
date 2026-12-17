@@ -93,7 +93,6 @@ To be filled after the manual workflow `ttl-check` (`.github/workflows/ttl-check
 
 - The alert, extend and clear cycle on check-soon. Its data entries reach the critical threshold of 3 days from about 14 December 2026, then an alert, an extend and a cleared alert are recorded.
 - A Telegram alert screenshot from a real bot and chat.
-- A mainnet extension.
 
 ### Alert, extend and clear cycle on check-soon (15 December 2026)
 
@@ -106,3 +105,29 @@ The 40 data entries of check-soon reached 2.1 days, under the critical threshold
 | 3. check | 6264020 | ok, 42 of 42 entries, cleared alert sent, exit 0 | [output](check/check-soon-cycle-3-clear.txt), [exit code](check/check-soon-cycle-3-clear.exit) |
 
 The webhook received two payloads, one critical alert and one cleared alert: [payloads](check/check-soon-cycle-webhook.jsonl).
+
+## Extend on mainnet (16 December 2026)
+
+Two contracts were extended to a target of 87 days, about 13 March 2027 UTC. The signer was a mainnet fee account that only pays fees for TTL Radar: `GDSCLJB35IY3H4UINQWMR4TGDO4ZDEIZZKSDXTG4S3PEPITFU2R2DCCG`. A dry run with `--dry-run --source` ran right before each send, and its fee matched the earlier plan to within 1%.
+
+- **Tansu** `CDXINK2T3P46M4LWK35FVIXXHJ2XHAS4FOVCGVPJ63YV5OVTM24IY5BI`, a live contract of another team. No key file, so only the instance and the code were checked. Command: `extend CDXINK2T3P46M4LWK35FVIXXHJ2XHAS4FOVCGVPJ63YV5OVTM24IY5BI --network mainnet --target-days 87 --max-total-fee 0.2`.
+- **CBM57K** `CBM57KNFJGVXBCZWBZZRDAOBZVSCOTSEWWQ4RIIAM2GCX3LHCVMFWCHI`, the token contract restored on 11 November 2026 and now used for tests. Command: `extend CBM57KNFJGVXBCZWBZZRDAOBZVSCOTSEWWQ4RIIAM2GCX3LHCVMFWCHI --network mainnet --keys evidence/plans/cbm57k-mainnet-keys.json --target-days 87 --max-total-fee 6`.
+
+| Contract | Ledger | Result | Entries | Planned fee (XLM) | Fee charged (XLM) | Hash | Log |
+|---|---|---|---|---|---|---|---|
+| Tansu | 66027704 | SUCCESS | 1 | 0.0472119 | 0.0406526 | [`748bc72ba525ac6b976ed42a4dd42903bc92f959986baf204737010cda16093e`](https://stellar.expert/explorer/public/tx/748bc72ba525ac6b976ed42a4dd42903bc92f959986baf204737010cda16093e) | [output](extend/tansu-mainnet-extend.txt) |
+| CBM57K | 66027706 | SUCCESS | 4 | 5.2065502 | 4.5270719 | [`a0447a3eb63da20938a307830b3eadaae9db02a79fdad2987e195b07005040b4`](https://stellar.expert/explorer/public/tx/a0447a3eb63da20938a307830b3eadaae9db02a79fdad2987e195b07005040b4) | [output](extend/cbm57k-mainnet-extend.txt) |
+
+Both hashes were read again from Horizon mainnet: `successful` is true at those ledgers, closed at 14:03:54 and 14:04:04 UTC, and `fee_charged` matches the table. Total charged: 4.5677245 XLM. The fee account had 20.996 XLM before and 16.4282755 XLM after. The output logs mix standard output and standard error, so some lines are cut into each other.
+
+TTL before and after, from `scan`:
+
+| Contract | Entry | Before, ledger 66027679 or 66027680 (days) | After, ledger 66027710 or 66027711 (days) |
+|---|---|---|---|
+| Tansu | instance | 41.3 | 87.0 |
+| Tansu | code | 86.4 | 86.4, skipped, already within 1 day of the target |
+| CBM57K | instance | 84.8 | 87.0 |
+| CBM57K | 2 data entries | 84.8 | 87.0 |
+| CBM57K | code | 69.9 | 87.0 |
+
+Files: Tansu [before](extend/tansu-mainnet-scan-before.txt) and [after](extend/tansu-mainnet-scan-after.txt), CBM57K [before](extend/cbm57k-mainnet-scan-before.txt) and [after](extend/cbm57k-mainnet-scan-after.txt).

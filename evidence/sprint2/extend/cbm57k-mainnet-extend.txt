@@ -1,0 +1,16 @@
+Contract CBM57KNFJGVXBCZWBZZRDAOBZVSCOTSEWWQ4RIIAM2GCX3LHCVMFWCHI on mainnet, ledger 66027704
+Target: live until ledger 67531064, about 2027-03-13 UTC (1503360 ledgers from now). Entries checked: 4. To extend: 4.
+Entries live until ledger 67513784 or later count as done (within 1 days of the target).
+Skipped: none.
+Transactions: 1 (the fewest possible). Limit that binds: footprintEntries.
+
+Tx  Entries  Resource fee (XLM)  Total fee (XLM)  New live until, at least (ledger)       About (UTC)
+--  -------  ------------------  ---------------  ---------------------------------  ----------------
+1         4           5.2065402        5.2065502                          Signing for CBM57KNFJGVXBCZWBZZRDAOBZVSCOTSEWWQ4RIIAM2GCX3LHCVMFWCHI on mainnet from account GDSCLJB35IY3H4UINQWMR4TGDO4ZDEIZZKSDXTG4S3PEPITFU2R2DCCG: 1 transactions, planned fee 5.2065502 XLM, ceiling 6.0000000 XLM
+transaction 1: sending, hash a0447a3eb63da20938a307830b3eadaae9db02a79fdad2987e195b07005040b4, waiting for the result
+transaction 1: 4 entries extended, a0447a3eb6 67531064  2027-03-13 14:03
+
+Total fee: 5.2065502 XLM.
+Tx 1: 4 entries extended, fee 4.5270719 XLM, hash a0447a3eb63da20938a307830b3eadaae9db02a79fdad2987e195b07005040b4
+Done: 1 of 1 transactions sent, fee charged 4.5270719 XLM.
+3da20938a307830b3eadaae9db02a79fdad2987e195b07005040b4

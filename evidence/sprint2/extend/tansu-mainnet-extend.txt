@@ -1,0 +1,17 @@
+No key source given: only the instance and the contract code are checked. Add -Contract CDXINK2T3P46M4LWK35FVIXXHJ2XHAS4FOVCGVPJ63YV5OVTM24IY5BI on mainnet, ledger 66027701
+Target: live until ledger 67531061, about 2027-03-13 UTC (1503360 ledgers from now). Entries checked: 2. To extend: 1.
+Entries live until ledger 67513781 or later count as done (within 1 days of the target).
+Skipped: 1 already near the target.
+Transactions: 1 (the fewest possible). Limit that binds: footprintEntries.
+
+Tx  Entries  Resource fee (XLM)  Total fee (XLM)  New live until, at least (ledger)       About (UTC)
+--  -------  ------------------  ---------------  ---------------------------------  ----------------
+1         1           0.0472019        0.0472119                          -keys, --keys-url or --from-explorer for data entries.
+Signing for CDXINK2T3P46M4LWK35FVIXXHJ2XHAS4FOVCGVPJ63YV5OVTM24IY5BI on mainnet from account GDSCLJB35IY3H4UINQWMR4TGDO4ZDEIZZKSDXTG4S3PEPITFU2R2DCCG: 1 transactions, planned fee 0.0472119 XLM, ceiling 0.2000000 XLM
+transaction 1: sending, hash 748bc72ba525ac6b976ed42a4dd42903bc92f959986baf204737010cda16093e, waiting for the result
+transaction 1: 1 entries extended, 748bc72ba5 67531061  2027-03-13 14:03
+
+Total fee: 0.0472119 XLM.
+Tx 1: 1 entries extended, fee 0.0406526 XLM, hash 748bc72ba525ac6b976ed42a4dd42903bc92f959986baf204737010cda16093e
+Done: 1 of 1 transactions sent, fee charged 0.0406526 XLM.
+25ac6b976ed42a4dd42903bc92f959986baf204737010cda16093e
